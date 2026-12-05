@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account &amp; Data Deletion — Psyren (com.psyren.reader)</title>
+  <meta name="description" content="Official instructions to delete local data or request deletion of optional in-app Google Sign-In data for Psyren (com.psyren.reader)." />
+  <link rel="icon" type="image/png" href="assets/psyren-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/psyren-icon.png" alt="Psyren App Icon" width="34" height="34" />
+        <span>Psyren</span>
+      </a>
+      <nav id="navLinks" class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="data-deletion.html" class="active">Data Deletion</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">☾</button>
+        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 48px 20px 80px; max-width: 860px;">
+    <article class="doc-article">
+      <header>
+        <div class="pill">Google Play Account &amp; Data Safety · com.psyren.reader</div>
+        <h1>Account &amp; Data Deletion Instructions</h1>
+        <p>
+          Psyren is local-first: your documents, annotations, and vaults live exclusively on your Android device. Follow the steps below to remove local data immediately or request deletion of any optional in-app Google Sign-In account data.
+        </p>
+      </header>
+
+      <section>
+        <h2>1. Delete Local App Data (Immediate — On Your Device)</h2>
+        <p>All reading history, cached thumbnails, highlights, notes, flashcards, signatures, and encrypted local vault files are stored strictly on your device and can be erased instantly without contacting us:</p>
+        <ul>
+          <li><strong>In-App Cache Cleanup:</strong> Open Psyren → <em>Settings</em> → <em>Storage Cache Audit Manager</em> → tap <strong>Clear Cache</strong>.</li>
+          <li><strong>Vault &amp; Trash Cleanup:</strong> Open the <em>Encrypted Trash Vault</em> or <em>Private Vault</em> and permanently delete items you no longer want.</li>
+          <li><strong>Complete Local Erasure:</strong> Go to Android <em>Settings → Apps → Psyren → Storage &amp; cache → Clear storage</em>, or uninstall Psyren from your device.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>2. Delete Optional In-App Google Sign-In Account Data</h2>
+        <p>
+          If you signed in with Google inside the Psyren Android app (for optional Competitive Exam Mock Test Series features), you can request complete deletion of your authentication record and any associated profile data at any time:
+        </p>
+        <div class="callout">
+          <strong>Email Request:</strong> Send an email from your registered Google email address to <a href="mailto:support@psyrenreader.app?subject=Data%20Deletion%20Request%20-%20Psyren%20(com.psyren.reader)"><strong>support@psyrenreader.app</strong></a> with the subject line <code>Data Deletion Request - Psyren</code>.
+        </div>
+        <ul>
+          <li><strong>What is deleted:</strong> Your Firebase Authentication user identifier, linked email address, and any optional mock-test progress or profile metadata associated with your account.</li>
+          <li><strong>Retention &amp; timeline:</strong> Verified deletion requests are processed and permanently completed within <strong>7 business days</strong>. No backup copies of deleted account records are retained after fulfillment.</li>
+        </ul>
+        <p style="margin-top: 18px;">
+          <a class="btn btn-primary" href="mailto:support@psyrenreader.app?subject=Data%20Deletion%20Request%20-%20Psyren%20(com.psyren.reader)&body=Hello%20Psyren%20Support%2C%0A%0APlease%20delete%20my%20optional%20in-app%20account%20and%20associated%20data%20for%20Psyren%20(com.psyren.reader).%0A%0ARegistered%20Email%3A%20">
+            Send Data Deletion Email
+          </a>
+        </p>
+      </section>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">Psyren (<code>com.psyren.reader</code>) · Account &amp; Data Deletion</div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="data-deletion.html">Data Deletion</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

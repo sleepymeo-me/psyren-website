@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Psyren — All-in-One Document Reader, PDF Studio &amp; Study Hub for Android</title>
+  <meta name="description" content="Read 20+ formats (PDF, DOCX, XLSX, PPTX, EPUB, LaTeX, Markdown, Manga) with 3D page turns, Pro PDF editing, offline visual translation, study flashcards, and zero-knowledge local vaults." />
+  <meta property="og:title" content="Psyren — Local-First Document Reader, PDF Studio &amp; Study Hub" />
+  <meta property="og:description" content="One ultra-fast, local-first Android app for 20+ document formats, PDF editing &amp; signing, 5-script offline OCR translation, study tools, and encrypted vaults." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#4F46E5" />
+  <link rel="icon" type="image/png" href="assets/psyren-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/psyren-icon.png" alt="Psyren App Icon" width="34" height="34" />
+        <span>Psyren</span>
+      </a>
+
+      <nav id="navLinks" class="nav-links" aria-label="Main navigation">
+        <a href="#features">Features</a>
+        <a href="#formats">20+ Formats</a>
+        <a href="#faq">FAQ</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms</a>
+        <a href="data-deletion.html">Data Deletion</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">☾</button>
+        <a class="btn btn-primary btn-sm" href="https://play.google.com/store/apps/details?id=com.psyren.reader" target="_blank" rel="noopener noreferrer">
+          Google Play
+        </a>
+        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            v14.4.4 · Android 8.0 – 16 · 100% Local-First
+          </div>
+          <h1>
+            One Ultra-Fast Reader for <span class="gradient-text">Every Document</span> You Own.
+          </h1>
+          <p class="lead">
+            Open 20+ document formats, edit and sign PDFs at 288 DPI, translate pages &amp; manga offline with 5-script OCR, build study flashcards, and protect sensitive IDs in an AES-encrypted local vault—all without mandatory accounts or cloud lock-in.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.psyren.reader" target="_blank" rel="noopener noreferrer">
+              Get Psyren on Google Play
+            </a>
+            <a class="btn btn-secondary" href="#features">Explore Features</a>
+          </div>
+          <div class="hero-meta">
+            <span>Package: <code>com.psyren.reader</code></span>
+            <span>No Mandatory Login</span>
+            <span>Works 100% Offline</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="phone-frame" aria-label="Psyren Android App Preview">
+            <div class="phone-screen">
+              <div class="phone-topbar">
+                <span>9:41</span>
+                <span>Offline · Local Vault Ready</span>
+              </div>
+              <div class="phone-header">
+                <img src="assets/psyren-icon.png" alt="Psyren" width="38" height="38" />
+                <div>
+                  <strong>Psyren Reader Studio</strong>
+                  <small>0ms Cached Library · v14.4.4</small>
+                </div>
+              </div>
+
+              <div class="mock-card">
+                <div class="mock-card-title">
+                  <span>3D Book &amp; 2-Page Spread</span>
+                  <span class="mock-tag">Native Engine</span>
+                </div>
+                <p>Realistic page turns, AMOLED night mode, TTS read-aloud &amp; hands-free auto-scroll.</p>
+              </div>
+
+              <div class="mock-card">
+                <div class="mock-card-title">
+                  <span>Pro PDF Edit &amp; Sign</span>
+                  <span class="mock-tag">288 DPI</span>
+                </div>
+                <p>Inline text edits, cursive vector signatures, merge, split, compress &amp; AES lock/unlock.</p>
+              </div>
+
+              <div class="mock-card">
+                <div class="mock-card-title">
+                  <span>5-Script Visual Translator</span>
+                  <span class="mock-tag">On-Device OCR</span>
+                </div>
+                <p>Latin, Devanagari, Japanese, Korean &amp; Chinese with Manga bubble auto-fit.</p>
+              </div>
+
+              <div class="mock-pills">
+                <span>PDF</span>
+                <span>DOCX</span>
+                <span>XLSX</span>
+                <span>PPTX</span>
+                <span>EPUB</span>
+                <span>LaTeX</span>
+                <span>CBZ/CBR</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Metrics -->
+    <section class="stats-strip" aria-label="Key highlights">
+      <div class="container stats-grid">
+        <div class="stat-card">
+          <strong>20+</strong>
+          <span>Document &amp; eBook Formats</span>
+        </div>
+        <div class="stat-card">
+          <strong>100%</strong>
+          <span>On-Device Core Processing</span>
+        </div>
+        <div class="stat-card">
+          <strong>45+</strong>
+          <span>Offline Calculators &amp; Tools</span>
+        </div>
+        <div class="stat-card">
+          <strong>AES-256</strong>
+          <span>Local Vault Encryption</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Built for Speed &amp; Privacy</div>
+          <h2>Everything You Need in One Lightweight Android Studio</h2>
+          <p>Replace five bloated apps with a single, battery-friendly workspace engineered for students, researchers, and everyday readers.</p>
+        </div>
+
+        <div class="features-grid">
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">📖</div>
+            <h3>3D &amp; 2-Page Landscape Reader</h3>
+            <p>Enjoy smooth 3D page-turn physics, 2-page book spreads on tablets and landscape phones, eye-care Sepia/AMOLED themes, Auto-Scroll, and Text-to-Speech Read Aloud.</p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">✍️</div>
+            <h3>Pro PDF Edit &amp; Sign Studio</h3>
+            <p>Edit text inline, place crisp 288-DPI vector signatures, annotate pages, merge or split PDFs, reorder pages, compress file sizes, and add or remove PDF passwords offline.</p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">🌐</div>
+            <h3>Visual Page &amp; Manga Translator</h3>
+            <p>On-device 5-script OCR (Latin, Devanagari/Hindi, Japanese, Korean, Chinese) with Manga speech-bubble auto-fit and offline ML Kit translation.</p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">🎓</div>
+            <h3>Study Hub &amp; 45+ Calculators</h3>
+            <p>Create multi-color highlights, split-screen notes, bookmarks, personal dictionary entries, auto-generated flashcards, and use 45+ scientific, engineering &amp; finance calculators.</p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">🔐</div>
+            <h3>Zero-Knowledge Local Vaults</h3>
+            <p>Lock sensitive documents and IDs inside the Private Vault, Family Mode, Encrypted Trash Vault, and 3D ID Vault with biometric protection—keys never leave your device.</p>
+          </article>
+
+          <article class="card">
+            <div class="feature-icon" aria-hidden="true">⚡</div>
+            <h3>0ms Startup &amp; Process-Death Safe</h3>
+            <p>Instant cached library loading with automatic state recovery across Android multi-window sessions, adaptive RAM profiles, and support from Android 8.0 to Android 16.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Formats -->
+    <section id="formats" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Universal Compatibility</div>
+          <h2>Open 20+ File Formats Natively Offline</h2>
+          <p>Filter by category to inspect every document, office, eBook, comic, and markup format supported directly on-device.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Format categories">
+          <button class="filter-btn active" type="button" data-filter="all">All Formats</button>
+          <button class="filter-btn" type="button" data-filter="office">PDF &amp; Office</button>
+          <button class="filter-btn" type="button" data-filter="ebooks">eBooks &amp; Comics</button>
+          <button class="filter-btn" type="button" data-filter="markup">Markup &amp; Technical</button>
+        </div>
+
+        <div class="format-grid">
+          <div class="format-badge" data-category="office">PDF <span>Read, Edit &amp; Sign</span></div>
+          <div class="format-badge" data-category="office">DOCX / DOC <span>Word Documents</span></div>
+          <div class="format-badge" data-category="office">XLSX / XLS <span>Spreadsheets</span></div>
+          <div class="format-badge" data-category="office">PPTX / PPT <span>Presentations</span></div>
+          <div class="format-badge" data-category="office">ODT / ODS / ODP <span>OpenDocument</span></div>
+          <div class="format-badge" data-category="office">CSV / TSV <span>Data Tables</span></div>
+          <div class="format-badge" data-category="office">RTF <span>Rich Text</span></div>
+          <div class="format-badge" data-category="ebooks">EPUB <span>Reflow &amp; Fixed</span></div>
+          <div class="format-badge" data-category="ebooks">MOBI / AZW <span>Kindle eBooks</span></div>
+          <div class="format-badge" data-category="ebooks">FB2 <span>FictionBook</span></div>
+          <div class="format-badge" data-category="ebooks">DJVU / CHM <span>Scanned &amp; Help</span></div>
+          <div class="format-badge" data-category="ebooks">CBZ / CBR <span>Manga &amp; Comics</span></div>
+          <div class="format-badge" data-category="markup">Markdown (.md) <span>Live Preview</span></div>
+          <div class="format-badge" data-category="markup">LaTeX (.tex) <span>Beamer &amp; Math</span></div>
+          <div class="format-badge" data-category="markup">HTML5 <span>Offline Pages</span></div>
+          <div class="format-badge" data-category="markup">TXT / LOG <span>Large Text Files</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & Compliance Banner -->
+    <section class="section">
+      <div class="container">
+        <div class="privacy-banner">
+          <div>
+            <div class="section-eyebrow">Privacy by Design</div>
+            <h2>Your Documents Stay on Your Phone. Period.</h2>
+            <p>
+              Psyren never silently uploads your PDFs, notes, or vault files to any server. This official website is 100% static—no user login, no tracking cookies, and no third-party ad networks.
+            </p>
+            <ul class="check-list">
+              <li>Core reading, PDF editing, OCR, and vaults work completely offline.</li>
+              <li>Transparent Google Play Data Safety &amp; Android Permissions documentation.</li>
+              <li>Simple one-page instructions for clearing local or optional account data.</li>
+            </ul>
+          </div>
+
+          <div class="policy-links-box">
+            <a class="btn btn-primary" href="privacy.html">Read Privacy Policy</a>
+            <a class="btn btn-secondary" href="terms.html">Terms &amp; Conditions</a>
+            <a class="btn btn-secondary" href="data-deletion.html">Account &amp; Data Deletion</a>
+            <a class="btn btn-secondary" href="mailto:support@psyrenreader.app">Contact Support</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Support &amp; FAQ</div>
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers about offline usage, privacy, Android support, and how to reach our support team.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Do I need an account or internet connection to use Psyren?</summary>
+            <div class="faq-body">
+              No. Psyren is built local-first. Opening all 20+ file formats, PDF editing &amp; signing, flashcards, calculators, and encrypted local vaults all work 100% offline without creating an account.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Are my PDFs or Vault files ever uploaded to a server?</summary>
+            <div class="faq-body">
+              Never. Your documents, highlights, signatures, and Private/Confidential Vault files remain strictly inside your Android device storage. We cannot access or recover your vault passphrase.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Which Android versions are supported?</summary>
+            <div class="faq-body">
+              Psyren v14.4.4 supports Android 8.0 (API 26) through Android 16 (API 36), including 16 KB ELF page-size alignment and adaptive RAM management for both budget and flagship devices.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Why does Psyren ask for Storage or Camera permissions?</summary>
+            <div class="faq-body">
+              Storage permission is used solely to discover and save your local documents on your device. Camera permission is optional and requested only if you use the built-in QR/Barcode scanner, scan-to-PDF capture, or camera OCR. See our <a href="privacy.html#permissions">Privacy Policy</a> for the full permission breakdown.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How can I report a bug or request data deletion?</summary>
+            <div class="faq-body">
+              Email us anytime at <a href="mailto:support@psyrenreader.app">support@psyrenreader.app</a>, or follow the step-by-step instructions on our <a href="data-deletion.html">Account &amp; Data Deletion</a> page.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand" href="index.html">
+          <img src="assets/psyren-icon.png" alt="Psyren" width="28" height="28" />
+          <span>Psyren</span>
+        </a>
+        <div class="footer-meta">
+          <code>com.psyren.reader</code> · v14.4.4 · Support: <a href="mailto:support@psyrenreader.app">support@psyrenreader.app</a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a href="data-deletion.html">Data Deletion</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
