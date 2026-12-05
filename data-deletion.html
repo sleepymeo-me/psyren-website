@@ -8,34 +8,36 @@
   <link rel="icon" type="image/png" href="assets/psyren-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <header class="navbar">
     <div class="container nav-inner">
       <a class="brand" href="index.html">
-        <img src="assets/psyren-icon.png" alt="Psyren App Icon" width="34" height="34" />
+        <img src="assets/psyren-icon.png" alt="Psyren" width="32" height="32" />
         <span>Psyren</span>
       </a>
       <nav id="navLinks" class="nav-links" aria-label="Main navigation">
         <a href="index.html">Home</a>
-        <a href="privacy.html">Privacy Policy</a>
+        <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <a href="data-deletion.html" class="active">Data Deletion</a>
       </nav>
       <div class="nav-actions">
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">☾</button>
-        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
+        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <main class="container" style="padding: 48px 20px 80px; max-width: 860px;">
+  <main class="container" style="padding: 52px 24px 88px; max-width: 860px;">
     <article class="doc-article">
       <header>
-        <div class="pill">Google Play Account &amp; Data Safety · com.psyren.reader</div>
-        <h1>Account &amp; Data Deletion Instructions</h1>
+        <div class="eyebrow-tag">Google Play Data Safety · com.psyren.reader</div>
+        <h1>Account &amp; Data Deletion</h1>
         <p>
           Psyren is local-first: your documents, annotations, and vaults live exclusively on your Android device. Follow the steps below to remove local data immediately or request deletion of any optional in-app Google Sign-In account data.
         </p>
@@ -63,8 +65,8 @@
           <li><strong>What is deleted:</strong> Your Firebase Authentication user identifier, linked email address, and any optional mock-test progress or profile metadata associated with your account.</li>
           <li><strong>Retention &amp; timeline:</strong> Verified deletion requests are processed and permanently completed within <strong>7 business days</strong>. No backup copies of deleted account records are retained after fulfillment.</li>
         </ul>
-        <p style="margin-top: 18px;">
-          <a class="btn btn-primary" href="mailto:support@psyrenreader.app?subject=Data%20Deletion%20Request%20-%20Psyren%20(com.psyren.reader)&body=Hello%20Psyren%20Support%2C%0A%0APlease%20delete%20my%20optional%20in-app%20account%20and%20associated%20data%20for%20Psyren%20(com.psyren.reader).%0A%0ARegistered%20Email%3A%20">
+        <p style="margin-top: 20px;">
+          <a class="btn btn-accent" href="mailto:support@psyrenreader.app?subject=Data%20Deletion%20Request%20-%20Psyren%20(com.psyren.reader)&body=Hello%20Psyren%20Support%2C%0A%0APlease%20delete%20my%20optional%20in-app%20account%20and%20associated%20data%20for%20Psyren%20(com.psyren.reader).%0A%0ARegistered%20Email%3A%20">
             Send Data Deletion Email
           </a>
         </p>
