@@ -180,18 +180,23 @@
 
   function updateFormats() {
     const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+    let visible = 0;
     formatItems.forEach(function (el) {
       const catOk = currentCat === "all" || el.getAttribute("data-category") === currentCat;
       const qOk = !q || el.textContent.toLowerCase().includes(q);
       el.style.display = catOk && qOk ? "block" : "none";
+      if (catOk && qOk) visible++;
     });
+    const empty = document.getElementById("formatEmpty");
+    if (empty) empty.hidden = visible !== 0;
   }
   if (filterBtns.length && formatItems.length) {
     filterBtns.forEach(function (btn) {
       btn.addEventListener("click", function () {
         currentCat = btn.getAttribute("data-filter");
-        filterBtns.forEach(function (b) { b.classList.remove("active"); });
+        filterBtns.forEach(function (b) { b.classList.remove("active"); b.setAttribute("aria-pressed", "false"); });
         btn.classList.add("active");
+        btn.setAttribute("aria-pressed", "true");
         updateFormats();
       });
     });
@@ -213,4 +218,39 @@
   } else {
     reveals.forEach(function (el) { el.classList.add("visible"); });
   }
+})();
+
+(function () {
+  const tabs = Array.from(document.querySelectorAll('.showcase-tab'));
+  const image = document.getElementById('showcaseImage');
+  if (!tabs.length || !image) return;
+  const screens = {
+    tools: { number: '01', image: 'assets/app/tools.webp', alt: "Psyren's tools screen with PDF, editing and calculator tools", title: 'A whole toolkit, right here.', description: 'Merge and annotate PDFs, convert files, write notes, and use calculators—all from one thoughtfully organized space.', pills: ['PDF tools', 'Editors', 'Converters'] },
+    reader: { number: '02', image: 'assets/app/reader.webp', alt: 'Psyren document reader with reading settings open', title: 'A reader that fits your rhythm.', description: 'Make the page your own with adjustable layouts, brightness, auto-scroll, and read-aloud controls.', pills: ['Reading settings', 'Auto-scroll', 'Read aloud'] },
+    exam: { number: '03', image: 'assets/app/exam.webp', alt: 'Psyren exam practice screen showing a multiple-choice question', title: 'Practice with purpose.', description: 'Prepare for your next exam with mock tests, question navigation, and a workspace made for focused study.', pills: ['Mock tests', 'Study', 'Self-test'] }
+  };
+  function select(tab, moveFocus) {
+    const item = screens[tab.dataset.showcase];
+    if (!item) return;
+    tabs.forEach(function (button) { const active = button === tab; button.classList.toggle('active', active); button.setAttribute('aria-selected', String(active)); button.tabIndex = active ? 0 : -1; });
+    image.src = item.image; image.alt = item.alt;
+    document.getElementById('showcaseNumber').textContent = item.number;
+    document.getElementById('showcaseTitle').textContent = item.title;
+    document.getElementById('showcaseDescription').textContent = item.description;
+    const pills = document.getElementById('showcasePills');
+    pills.replaceChildren(...item.pills.map(function (label) { const span = document.createElement('span'); span.textContent = label; return span; }));
+    if (moveFocus) tab.focus();
+  }
+  tabs.forEach(function (tab, index) {
+    tab.addEventListener('click', function () { select(tab, false); });
+    tab.addEventListener('keydown', function (event) {
+      let next;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault(); select(tabs[next], true);
+    });
+  });
 })();
