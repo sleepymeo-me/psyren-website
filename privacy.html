@@ -8,15 +8,17 @@
   <link rel="icon" type="image/png" href="assets/psyren-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body class="legal-page">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="legal-topline"><span>✳</span> THE IMPORTANT STUFF, MADE CLEAR <a href="index.html">Back to Psyren ↗</a></div>
   <header class="site-header">
     <div class="wrap nav-row">
       <a class="brand" href="index.html">
         <img src="assets/psyren-icon.png" alt="Psyren" width="28" height="28" />
-        <span>Psyren</span>
+        <span>psyren<span class="legal-brand-dot">.</span></span>
       </a>
       <nav id="navLinks" class="nav-links" aria-label="Main navigation">
         <a href="index.html">Home</a>
@@ -25,16 +27,18 @@
         <a href="data-deletion.html">Data Deletion</a>
       </nav>
       <div class="nav-right">
+        <a class="legal-download" href="https://play.google.com/store/apps/details?id=com.psyren.reader" target="_blank" rel="noopener noreferrer">Get Psyren <span>↗</span></a>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
-        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
   </header>
 
-  <main class="wrap doc-layout">
+  <main id="main-content" class="wrap doc-layout">
     <aside class="doc-toc" aria-label="Privacy policy sections">
+      <span class="toc-label">ON THIS PAGE</span>
       <a href="#overview">1. Local-First Architecture</a>
       <a href="#website">2. Static Website Privacy</a>
       <a href="#data-safety">3. Google Play Data Safety</a>
@@ -50,6 +54,7 @@
 
     <article class="doc-article">
       <header>
+        <div class="doc-eyebrow"><span>✳</span> PSYREN / THE IMPORTANT STUFF</div>
         <h1>Privacy Policy</h1>
         <p>
           <strong>Effective Date:</strong> December 5, 2026 &nbsp;·&nbsp; <strong>App Version:</strong> 14.4.4 &nbsp;·&nbsp;
@@ -223,16 +228,11 @@
     </article>
   </main>
 
-  <footer class="site-footer">
-    <div class="wrap footer-row">
-      <div class="footer-note">Psyren (<code>com.psyren.reader</code>) · Official Privacy Policy</div>
-      <div class="footer-links">
-        <a href="index.html">Home</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="terms.html">Terms &amp; Conditions</a>
-        <a href="data-deletion.html">Data Deletion</a>
-      </div>
-    </div>
+  <footer class="site-footer legal-footer">
+    <div class="wrap legal-footer-inner">
+      <div><a class="brand" href="index.html"><img src="assets/psyren-icon.png" alt="" width="33" height="33" /><span>psyren<span class="legal-brand-dot">.</span></span></a><p>A calmer, more thoughtful home for all your documents.</p></div>
+      <div class="legal-footer-links"><a href="index.html">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a><a href="data-deletion.html">Data deletion</a><a href="mailto:support@psyrenreader.app">Contact support ↗</a></div>
+    </div><div class="wrap legal-footer-bottom">© 2026 Psyren. Made for a little more clarity. <span>Made thoughtfully, for your everyday. ✳</span></div>
   </footer>
 
   <script src="script.js"></script>
