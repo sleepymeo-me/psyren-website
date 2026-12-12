@@ -18,7 +18,10 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - name: Install the browser
+        run: |
+          npm i --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
       - name: Capture the live site
         run: node scripts/live-qa.mjs 2>&1 | tee live-qa-log.txt
       - name: Report
