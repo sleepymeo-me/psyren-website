@@ -20,14 +20,28 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Capture the live site
-        run: node scripts/live-qa.mjs
+        run: node scripts/live-qa.mjs 2>&1 | tee live-qa-log.txt
       - name: Report
+        if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh pr comment 7 --body "$(cat live-qa/report.md)" || echo "report unavailable in comments"
+          if [ -f live-qa/report.md ]; then
+            gh pr comment 7 --body "$(cat live-qa/report.md)" || echo "comment unavailable; see artifact"
+          else
+            {
+              echo "Live visual QA failed before producing a report:"
+              echo
+              echo '```'
+              tail -40 live-qa-log.txt 2>/dev/null || echo "no log"
+              echo '```'
+            } > /tmp/msg.md
+            gh pr comment 7 --body-file /tmp/msg.md || echo "comment unavailable"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: live-qa
-          path: live-qa
+          path: |
+            live-qa
+            live-qa-log.txt
