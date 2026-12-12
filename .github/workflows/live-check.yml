@@ -1,0 +1,23 @@
+name: Live URL check (temporary)
+
+on:
+  push:
+    branches: [arena/bb8aa577-psyren-website]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe the published site
+        run: |
+          for path in "" "formats" "formats/" "privacy-policy" "licenses/OFL-DM-Sans.txt" "sitemap.xml" "404.html" "assets/does-not-exist.js"; do
+            url="https://sleepymeo-me.github.io/psyren-website/$path"
+            code=$(curl -sS -o /tmp/body -w '%{http_code}' -L "$url" || echo "ERR")
+            size=$(wc -c < /tmp/body 2>/dev/null || echo 0)
+            title=$(grep -o '<title>[^<]*' /tmp/body 2>/dev/null | head -1 || true)
+            echo "$code $size $url | $title"
+          done
