@@ -1,6 +1,8 @@
 name: Visual QA (temporary)
 
 on:
+  push:
+    branches: [arena/bb8aa577-psyren-website]
   workflow_dispatch:
 
 permissions:
