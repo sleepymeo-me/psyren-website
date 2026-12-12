@@ -49,7 +49,7 @@ function HeroVisual() {
       <div className="hero-stage-orbit hero-stage-orbit--outer" />
       <div className="hero-stage-orbit hero-stage-orbit--inner" />
       <Suspense fallback={<ProductShowcase />}>
-        <Scene3D fallback={<ProductShowcase />} />
+        <Scene3D />
       </Suspense>
       <span className="hero-stage-index">01 <i /> YOUR LIBRARY</span>
       <div className="hero-stage-note hero-stage-note--formats"><span>19+</span><i>formats, one reader</i></div>

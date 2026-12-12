@@ -5,7 +5,7 @@ on:
     branches: [arena/cca27470-psyren-website]
 
 permissions:
-  contents: read
+  contents: write
   pull-requests: write
 
 jobs:
@@ -50,6 +50,9 @@ jobs:
           git config user.name "Psyren QA"
           git config user.email "qa@users.noreply.github.com"
           git add -f .live-qa
-          git diff --cached --quiet && echo "nothing to publish" && exit 0
+          if git diff --cached --quiet; then
+            echo "nothing to publish"
+            exit 0
+          fi
           git commit -m "chore: live screenshots from the published site"
-          git push origin HEAD:arena/cca27470-psyren-website
+          git push origin HEAD:refs/heads/arena/cca27470-psyren-website
