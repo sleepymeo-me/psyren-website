@@ -221,22 +221,23 @@ function OrbitCards({ animate }: { animate: boolean }) {
   );
 
   useFrame((_, delta) => {
-    if (animate && group.current) group.current.rotation.y += delta * 0.12;
+    if (animate && group.current) group.current.rotation.y += delta * 0.085;
   });
 
   return (
-    <group ref={group} rotation={[0.18, 0, 0.06]}>
+    <group ref={group} rotation={[0.12, 0, 0.05]}>
       {textures.map((texture, index) => {
         const angle = (index / textures.length) * Math.PI * 2;
-        const radius = 3.55;
+        const radius = 2.85;
+        const lift = Math.sin(index * 1.9) * 0.62;
         return (
-          <Float key={DOCUMENTS[index][0]} speed={animate ? 1.25 : 0} rotationIntensity={animate ? 0.28 : 0} floatIntensity={animate ? 0.45 : 0}>
+          <Float key={DOCUMENTS[index][0]} speed={animate ? 1.1 : 0} rotationIntensity={animate ? 0.16 : 0} floatIntensity={animate ? 0.4 : 0}>
             <mesh
-              position={[Math.cos(angle) * radius, Math.sin(index * 1.7) * 0.78, Math.sin(angle) * radius]}
-              rotation={[0, -angle + Math.PI / 2, 0]}
+              position={[Math.cos(angle) * radius, lift, Math.sin(angle) * radius]}
+              rotation={[0, Math.PI / 2 - angle, 0]}
             >
-              <planeGeometry args={[0.96, 1.26]} />
-              <meshBasicMaterial map={texture} transparent side={THREE.DoubleSide} toneMapped={false} />
+              <planeGeometry args={[0.78, 1.02]} />
+              <meshBasicMaterial map={texture} transparent side={THREE.FrontSide} toneMapped={false} />
             </mesh>
           </Float>
         );
@@ -258,11 +259,11 @@ function OrbitRings({ animate }: { animate: boolean }) {
   return (
     <group rotation={[Math.PI / 2.2, 0, 0]}>
       <mesh ref={inner}>
-        <torusGeometry args={[3.6, 0.008, 8, 180]} />
+        <torusGeometry args={[3.05, 0.008, 8, 180]} />
         <meshBasicMaterial color="#d5b391" transparent opacity={0.38} />
       </mesh>
       <mesh ref={outer}>
-        <torusGeometry args={[4.4, 0.005, 8, 180]} />
+        <torusGeometry args={[3.62, 0.005, 8, 180]} />
         <meshBasicMaterial color="#a9c3b5" transparent opacity={0.24} />
       </mesh>
     </group>
@@ -329,7 +330,7 @@ export default function Scene3D({ fallback }: { fallback?: ReactNode }) {
   return (
     <Canvas
       fallback={fallback}
-      camera={{ position: [0, 0.3, 9], fov: 42 }}
+      camera={{ position: [0, 0.35, 9.4], fov: 44 }}
       dpr={[1, 1.5]}
       frameloop={reducedMotion ? "demand" : "always"}
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance", stencil: false }}

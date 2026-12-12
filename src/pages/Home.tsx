@@ -11,7 +11,7 @@ const MARQUEE = ["PDF", "EPUB", "MOBI", "FB2", "DjVu", "CHM", "RTF", "DOCX", "DO
 
 const PILLARS = [
   { n: "01", title: "Universal Document Reader", body: "Smooth reading for PDF, EPUB, MOBI, CBZ/CBR comics, DOCX, PPTX, XLSX/CSV, RTF, CHM, DjVu, LaTeX, Markdown, HTML, plain text and AI Chat notes.", tags: ["PDF", "EPUB", "MOBI", "CBZ", "DjVu", "+14"], span: "feature-wide", tone: "clay" },
-  { n: "02", title: "Paste & Read Instantly", body: "Paste raw output from ChatGPT, Gemini, Claude or Perplexity and get clean notes — LaTeX math, GFM tables, styled text, online images, SVG charts and Mermaid flowcharts, with crisp Unicode & Bengali fonts.", tags: ["LaTeX", "GFM", "Mermaid", "বাংলা"], span: "feature-tall", tone: "sage" },
+  { n: "02", title: "Paste & Read Instantly", body: "Paste raw output from ChatGPT, Gemini, Claude or Perplexity and get clean notes — LaTeX math, GFM tables, styled text, online images, SVG charts and Mermaid flowcharts, with crisp Unicode & Bengali fonts.", tags: ["LaTeX", "GFM", "Mermaid", "বাংলা"], span: "feature-tall", tone: "sage", pull: "F = m · a" },
   { n: "03", title: "Exact WYSIWYG A4 PDF", body: "Turn formatted AI study notes into print-ready A4 PDFs that match the on-screen preview 1-to-1.", tags: ["210 × 297 mm", "1:1 preview"], span: "", tone: "sand" },
   { n: "04", title: "Built-In Document Editor", body: "Edit Markdown, Text, LaTeX, HTML and AI Chat files in-app: bold, italic, underline, font scaling, undo/redo, in-document search and instant live reload.", tags: [".md", ".tex", ".html", ".aichat"], span: "", tone: "plum" },
   { n: "05", title: "Study & Accessibility Tools", body: "Highlights, annotations, split-notes, flashcards, table of contents, text-to-speech read-aloud, page translation and portrait/landscape reading modes.", tags: ["Highlights", "Flashcards", "TTS", "TOC"], span: "feature-wide", tone: "sage" },
@@ -149,6 +149,12 @@ function Features() {
               </div>
               <h3 className="feature-title">{p.title}</h3>
               <p className="feature-body">{p.body}</p>
+              {p.pull && (
+                <p className="feature-pull" aria-hidden="true">
+                  <span>{p.pull}</span>
+                  <i>rendered from a pasted equation</i>
+                </p>
+              )}
               <div className="feature-tags">
                 {p.tags.map((t) => <span key={t}>{t}</span>)}
               </div>
