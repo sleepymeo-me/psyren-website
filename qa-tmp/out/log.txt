@@ -15,8 +15,8 @@
     "hintHiddenAfterDrag": true,
     "autoplay": {
       "first": "true",
-      "after5s": "true",
-      "changed": false
+      "after5s": "false",
+      "changed": true
     },
     "phoneScene": {
       "canvas": {
@@ -33,10 +33,10 @@
       "dpr": 2
     },
     "scrollFrameTiming": {
-      "frames": 84,
-      "avgMs": 29.8,
-      "p95Ms": 150,
-      "over50ms": 7
+      "frames": 111,
+      "avgMs": 22.7,
+      "p95Ms": 50,
+      "over50ms": 3
     },
     "phoneOverflow": {
       "scrollWidth": 390,

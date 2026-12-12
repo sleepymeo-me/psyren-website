@@ -1,0 +1,82 @@
+{
+  "errors": [],
+  "distinctStates": [
+    "true",
+    "false"
+  ],
+  "changed": true,
+  "changedAfterMs": 4200,
+  "statusLine": "Switching automatically · hover to pause",
+  "samples": [
+    {
+      "raw": "true",
+      "rendered": "false",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "true",
+      "rendered": "false",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "true",
+      "rendered": "false",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "true",
+      "rendered": "false",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "true",
+      "rendered": "false",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "true",
+      "rendered": "false",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "false",
+      "rendered": "true",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "false",
+      "rendered": "true",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "false",
+      "rendered": "true",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "false",
+      "rendered": "true",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "false",
+      "rendered": "true",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "true",
+      "rendered": "false",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "true",
+      "rendered": "false",
+      "status": "Switching automatically · hover to pause"
+    },
+    {
+      "raw": "true",
+      "rendered": "false",
+      "status": "Switching automatically · hover to pause"
+    }
+  ]
+}
