@@ -1,6 +1,6 @@
 # Psyren — Website & Learning Hub
 
-A redesigned, local-first Android app website with an ivory-and-violet visual system, AI-generated editorial artwork, actual app screenshots, and a practical **How to Use Psyren** learning hub.
+A redesigned, local-first Android app website with a single-violet-accent visual system with neutral light and graphite dark palettes, AI-generated editorial artwork, actual app screenshots, and a practical **How to Use Psyren** learning hub.
 
 ## Pages
 
@@ -11,9 +11,11 @@ A redesigned, local-first Android app website with an ivory-and-violet visual sy
 
 ## Architecture
 
-Production is **static HTML, CSS, and vanilla JavaScript**. There is no framework runtime, backend, database, login, or required production build. Deploy the repository directly to GitHub Pages, including `.nojekyll`.
+Production is **static HTML, CSS, and vanilla JavaScript**. There is no framework runtime, backend, database, or login. The source can be served directly without a build. Production GitHub Pages publishing uses the small Python build script below to select only public files and version CSS/JavaScript URLs.
 
-- `site.css` — Shared visual system, layouts, responsive rules, and locally hosted fonts.
+- `theme.css` — Shared semantic palette tokens and the accessible theme switch. Violet is the only accent; green/tan feature treatments have been replaced with neutral surfaces.
+- `theme.js` — Early theme initialization, saved preferences, system preference changes, cross-tab synchronization, and storage-denied fallback. Loaded before styles to avoid flashing the wrong theme.
+- `site.css` — Shared layouts, responsive rules, and locally hosted fonts; all colors use the shared tokens.
 - `site.js` — Mobile navigation, accessible preview tabs, prompt topics, copy actions, guide section tracking, and reading progress.
 - `legal.css` — Document-specific layout and table styles.
 - `assets/app/` — Original app screenshots, labeled as such in the UI.
@@ -45,7 +47,9 @@ npm test
 ```
 
 - The dependency-free Python check validates local links, fragment IDs, page headings, font assets, and the downloadable ZIP.
-- Playwright tests cover six pages, automated axe accessibility checks, overflow at 320/390/768/1440 pixels, preview tab keyboard behavior, mobile navigation, prompt switching/copy feedback, offline quiz behavior, and starter downloads.
+- Playwright tests cover all six pages in both light and dark themes: automated axe accessibility checks, overflow at 320/390/768/1440 pixels, keyboard navigation, mobile navigation, prompts, offline quiz behavior, and starter downloads.
+- Theme-specific tests verify persistence across navigation/reload, system preference updates, cross-tab synchronization, blocked storage, invalid legacy preferences, and initialization before styles load.
+- A production artifact test verifies versioned assets and project-subpath navigation without failed asset requests.
 - A system Chromium binary can be selected with `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
 
 After editing the sample study page, rebuild its downloadable ZIP:
@@ -56,3 +60,23 @@ npm run check
 ```
 
 The ZIP contains `index.html` at its root, includes no external runtime dependencies, and is suitable for testing the local ZIP workflow. Study content is illustrative and should be checked against a trusted curriculum source before exam use.
+
+
+## Themes
+
+The navigation's sun/moon switch is available on every page. The initial theme follows the operating system unless `localStorage["psyren-theme"]` contains a valid explicit `light` or `dark` preference. A manual choice persists across pages and tabs. If browser storage is blocked, the toggle still works for the current page. Without JavaScript, content remains readable in light mode and the nonfunctional switch stays hidden.
+
+The offline study starter embeds the same theme CSS and JavaScript instead of loading external files. `scripts/package_starter.py` keeps those copies synchronized and rebuilds its ZIP.
+
+## Versioned production deployment
+
+`.github/workflows/pages.yml` publishes only pushes to `main` (or a manually dispatched run). Set **Settings → Pages → Source** to **GitHub Actions** for this workflow. It validates local references, builds the public artifact, uploads it, and deploys it to the `github-pages` environment. It does not publish tests, development dependencies, or repository internals.
+
+```sh
+npm run build
+python3 -m http.server 3000 --bind 0.0.0.0 --directory site-dist
+```
+
+`scripts/build_site.py` recreates the ignored `site-dist/` folder. Each root HTML page gets commit-versioned stylesheet/script URLs and a `psyren-build` meta tag. The public `version.json` records the release, commit, and build time. The footer identifies this design as **Psyren 2.1 · Light & dark**, making an old document easier to distinguish from the current release.
+
+Versioned assets prevent an old CSS/JavaScript cache from being reused by new HTML. They cannot forcibly replace an already-open tab's cached HTML; reload or open a new tab if an old document remains visible.

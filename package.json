@@ -1,13 +1,14 @@
 {
   "name": "psyren-website",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
   "description": "Psyren's static website and learning hub. No production build required.",
   "scripts": {
-    "check": "python3 tests/check_site.py && node --check site.js",
+    "check": "python3 tests/check_site.py && node --check site.js && node --check theme.js",
     "test": "playwright test",
-    "preview": "python3 -m http.server 3000 --bind 0.0.0.0"
+    "preview": "python3 -m http.server 3000 --bind 0.0.0.0",
+    "build": "python3 scripts/build_site.py"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

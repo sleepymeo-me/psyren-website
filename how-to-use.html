@@ -8,7 +8,7 @@
       name="description"
       content="A visual guide to Psyren: create HTML study pages with AI, open ZIP apps and URLs, organize subjects, and write Markdown and text notes."
     />
-    <meta name="theme-color" content="#faf9f6" />
+    <meta name="theme-color" content="#fafafa" />
     <meta
       property="og:title"
       content="How to Use Psyren — Your Ideas, Organized"
@@ -19,6 +19,8 @@
     />
     <meta property="og:type" content="website" />
     <link rel="icon" href="assets/psyren-icon.png" type="image/png" />
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="theme.css" />
     <link rel="stylesheet" href="site.css" />
     <script src="site.js" defer></script>
   </head>
@@ -48,6 +50,26 @@
           ><a href="index.html#faq">FAQs</a>
         </nav>
         <div class="nav-right">
+          <button
+            class="theme-toggle"
+            type="button"
+            role="switch"
+            aria-label="Dark mode"
+            aria-checked="false"
+            data-theme-toggle
+            hidden
+          >
+            <svg class="theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path
+                d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"
+              />
+            </svg>
+            <svg class="theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z" />
+            </svg>
+            <span class="theme-toggle-label" data-theme-label>Light</span>
+          </button>
           <a
             class="button dark small"
             href="https://play.google.com/store/apps/details?id=com.psyren.reader"
@@ -827,7 +849,7 @@ Date: [add here]</pre>
       </div>
       <div class="footer-bottom">
         <span>© <span data-year>2026</span> Psyren. Made with intention.</span
-        ><span><span class="dot"></span> Your files. Your space. Always.</span>
+        ><span><span class="dot"></span> Psyren 2.1 · Light &amp; dark</span>
       </div>
     </footer>
   </body>
