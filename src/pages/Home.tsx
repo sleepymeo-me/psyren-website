@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, type KeyboardEvent, type ReactElement } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type KeyboardEvent, type ReactElement } from "react";
 import { GhostButton, Reveal } from "../components/ui";
 import { CatMark } from "../components/Logo";
 import { ProductShowcase } from "../components/ProductShowcase";
@@ -182,7 +182,31 @@ graph LR; Force-->Acceleration
 \`\`\``;
 
 function PasteDemo() {
-  const [rendered, setRendered] = useState(true);
+  const [rendered, setRendered] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  // Auto-play raw → rendered → raw so the transformation is visible without
+  // clicking. It stops while the section is off-screen, while the pointer is
+  // over the panel, and when the visitor has asked for reduced motion.
+  useEffect(() => {
+    const element = panelRef.current;
+    if (!element) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
+      threshold: 0.35,
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView || paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => setRendered((value) => !value), 4200);
+    return () => window.clearInterval(timer);
+  }, [inView, paused]);
+
   const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>, current: boolean) => {
     let next: boolean;
     if (event.key === "ArrowLeft" || event.key === "ArrowRight") next = !current;
@@ -191,6 +215,7 @@ function PasteDemo() {
     else return;
 
     event.preventDefault();
+    setPaused(true);
     setRendered(next);
     document.getElementById(next ? "rendered-tab" : "raw-tab")?.focus();
   };
@@ -207,13 +232,23 @@ function PasteDemo() {
             {["ChatGPT", "Gemini", "Claude", "Perplexity"].map((a) => <span key={a} className="rounded-full border border-white/10 px-3.5 py-1.5 text-sm text-zinc-300">{a}</span>)}
           </div>
           <div className="mt-8 inline-flex rounded-xl border border-white/10 bg-black/30 p-1 text-sm" role="tablist" aria-label="Choose a note preview">
-            <button id="raw-tab" role="tab" aria-controls="raw-panel" aria-selected={!rendered} tabIndex={!rendered ? 0 : -1} onClick={() => setRendered(false)} onKeyDown={(event) => handleTabKey(event, false)} className={`rounded-lg px-4 py-2 transition ${!rendered ? "bg-paper text-ink" : "text-zinc-400"}`}>Raw paste</button>
-            <button id="rendered-tab" role="tab" aria-controls="rendered-panel" aria-selected={rendered} tabIndex={rendered ? 0 : -1} onClick={() => setRendered(true)} onKeyDown={(event) => handleTabKey(event, true)} className={`rounded-lg px-4 py-2 transition ${rendered ? "bg-paper text-ink" : "text-zinc-400"}`}>Psyren render</button>
+            <button id="raw-tab" role="tab" aria-controls="raw-panel" aria-selected={!rendered} tabIndex={!rendered ? 0 : -1} onClick={() => { setPaused(true); setRendered(false); }} onKeyDown={(event) => handleTabKey(event, false)} className={`rounded-lg px-4 py-2 transition ${!rendered ? "bg-paper text-ink" : "text-zinc-400"}`}>Raw paste</button>
+            <button id="rendered-tab" role="tab" aria-controls="rendered-panel" aria-selected={rendered} tabIndex={rendered ? 0 : -1} onClick={() => { setPaused(true); setRendered(true); }} onKeyDown={(event) => handleTabKey(event, true)} className={`rounded-lg px-4 py-2 transition ${rendered ? "bg-paper text-ink" : "text-zinc-400"}`}>Psyren render</button>
           </div>
+          <p className="paste-autoplay" aria-live="polite">
+            <span className={paused ? "is-paused" : ""} aria-hidden="true" />
+            {paused ? "Paused — select a view to compare" : "Switching automatically · hover or tap to pause"}
+          </p>
         </Reveal>
 
         <Reveal delay={120}>
-          <div style={{ perspective: 1400 }} className="relative h-[460px]">
+          <div
+            ref={panelRef}
+            style={{ perspective: 1400 }}
+            className="relative h-[460px]"
+            onPointerEnter={() => setPaused(true)}
+            onPointerLeave={() => setPaused(false)}
+          >
             <div className="paper-frame" />
             <div className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(.7,0,.2,1)]" style={{ transformStyle: "preserve-3d", transform: `rotateY(${rendered ? 180 : 0}deg) rotateX(4deg)` }}>
               {/* raw */}

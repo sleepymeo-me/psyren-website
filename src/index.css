@@ -291,16 +291,57 @@ h1, h2, h3, h4, .font-display {
   margin-inline: auto;
 }
 
-.hero-stage > canvas,
-.hero-stage > div[style*="position: relative"] {
-  position: absolute !important;
+/* The interactive scene wrapper: full-stage canvas plus a drag hint.
+   `touch-action: pan-y` lets a horizontal drag spin the rings while vertical
+   drags still scroll the page on phones. */
+.scene-stage {
+  position: absolute;
   inset: 0;
   z-index: 1;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.scene-stage:active { cursor: grabbing; }
+
+.scene-stage > div,
+.scene-stage canvas {
+  display: block;
   width: 100% !important;
   height: 100% !important;
 }
 
-.hero-stage canvas { display: block; }
+.scene-drag-hint {
+  position: absolute;
+  bottom: 6.5%;
+  left: 50%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transform: translateX(-50%);
+  border: 1px solid rgba(217, 185, 150, 0.24);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  color: #cbbca8;
+  background: rgba(18, 17, 18, 0.72);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 500ms ease, transform 500ms ease;
+  animation: hint-pulse 3.4s ease-in-out infinite;
+}
+
+.scene-drag-hint svg { width: 14px; height: 14px; }
+.scene-drag-hint.is-hidden { opacity: 0; transform: translate(-50%, 6px); }
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
 
 .hero-stage-halo {
   position: absolute;
@@ -1019,4 +1060,82 @@ h1, h2, h3, h4, .font-display {
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
   .js .reveal { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Mobile & tablet performance                                         */
+/* ------------------------------------------------------------------ */
+
+/*
+ * Blurred layers and fixed full-screen overlays are the usual reason a phone
+ * stutters while scrolling: every frame has to re-composite them. On coarse
+ * pointers (and narrow viewports, which cover tablets and small windows) the
+ * decorative blur is dropped and replaced with a cheap gradient.
+ */
+@media (pointer: coarse), (max-width: 1023px) {
+  .glass {
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .noise::after { display: none; }
+
+  .hero-ambient {
+    filter: none;
+    opacity: 0.7;
+    background: radial-gradient(circle, rgba(143, 94, 92, 0.16), transparent 68%);
+  }
+
+  .hero-stage-halo {
+    filter: none;
+    opacity: 0.75;
+  }
+
+  .showcase-glow {
+    filter: none;
+    opacity: 0.6;
+  }
+
+  /* Long masked gradients are costly on older mobile GPUs. */
+  .grid-bg { mask-image: none; opacity: 0.5; }
+}
+
+@media (max-width: 639px) {
+  .scene-drag-hint {
+    bottom: 3.5%;
+    font-size: 0.5rem;
+    padding: 0.34rem 0.66rem;
+  }
+
+  /* Give the model more room on small screens. */
+  .hero-visual-wrap { margin-top: -1.6rem; }
+}
+
+/* Paste & Read auto-switch indicator */
+.paste-autoplay {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  color: #8b8478;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.09em;
+}
+
+.paste-autoplay > span {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #b98667;
+  animation: autoplay-pulse 2.1s ease-in-out infinite;
+}
+
+.paste-autoplay > span.is-paused { background: #6d675f; animation: none; }
+
+@keyframes autoplay-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(0.82); }
+  50% { opacity: 1; transform: scale(1); }
 }

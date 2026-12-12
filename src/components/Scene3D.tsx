@@ -1,7 +1,11 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Float, RoundedBox } from "@react-three/drei";
+import { RoundedBox } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
+
+/* ------------------------------------------------------------------ */
+/* hooks                                                               */
+/* ------------------------------------------------------------------ */
 
 function useReducedMotion() {
   const [reduced, setReduced] = useState(false);
@@ -16,6 +20,36 @@ function useReducedMotion() {
 
   return reduced;
 }
+
+/**
+ * Phones and tablets get a cheaper scene: fewer pixels, no antialiasing, fewer
+ * particles and simpler materials. Coarse pointers and narrow viewports both
+ * count, because a small laptop window struggles for the same reasons.
+ */
+function useLowPowerDevice() {
+  const [lowPower, setLowPower] = useState(
+    () => window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 1024,
+  );
+
+  useEffect(() => {
+    const coarse = window.matchMedia("(pointer: coarse)");
+    const narrow = window.matchMedia("(max-width: 1023px)");
+    const update = () => setLowPower(coarse.matches || narrow.matches);
+    update();
+    coarse.addEventListener("change", update);
+    narrow.addEventListener("change", update);
+    return () => {
+      coarse.removeEventListener("change", update);
+      narrow.removeEventListener("change", update);
+    };
+  }, []);
+
+  return lowPower;
+}
+
+/* ------------------------------------------------------------------ */
+/* canvas textures                                                     */
+/* ------------------------------------------------------------------ */
 
 function roundedRect(ctx: CanvasRenderingContext2D, x: number, y: number, width: number, height: number, radius: number) {
   ctx.beginPath();
@@ -141,36 +175,63 @@ function makeScreenTexture() {
   return texture;
 }
 
-function makeDocumentTexture(label: string, subtitle: string, top: string, bottom: string) {
+/**
+ * Document cards are seen small, so the format name is the hero of the card
+ * and everything else is quiet. Big centred type stays legible even at 60 px.
+ */
+function makeDocumentTexture(label: string, subtitle: string, top: string, bottom: string, accent: string) {
   const canvas = document.createElement("canvas");
-  canvas.width = 320;
-  canvas.height = 420;
+  canvas.width = 256;
+  canvas.height = 340;
   const ctx = canvas.getContext("2d");
   if (!ctx) return new THREE.Texture();
 
-  const gradient = ctx.createLinearGradient(0, 0, 320, 420);
+  const gradient = ctx.createLinearGradient(0, 0, 256, 340);
   gradient.addColorStop(0, top);
   gradient.addColorStop(1, bottom);
+
+  roundedRect(ctx, 1, 1, 254, 338, 26);
   ctx.fillStyle = gradient;
-  roundedRect(ctx, 0, 0, 320, 420, 34);
   ctx.fill();
-  ctx.fillStyle = "rgba(246, 239, 226, .12)";
-  roundedRect(ctx, 28, 28, 72, 72, 18);
-  ctx.fill();
-  ctx.fillStyle = "rgba(246, 239, 226, .7)";
-  for (let row = 0; row < 5; row++) {
-    roundedRect(ctx, 28, 150 + row * 30, row % 2 ? 200 : 260, 9, 5);
-    ctx.globalAlpha = 0.4;
+
+  // paper texture: a couple of faint rules so the card reads as a document
+  ctx.globalAlpha = 0.16;
+  ctx.fillStyle = "#fff8ef";
+  for (let row = 0; row < 4; row++) {
+    roundedRect(ctx, 24, 34 + row * 18, row % 2 ? 132 : 176, 7, 3.5);
     ctx.fill();
   }
   ctx.globalAlpha = 1;
+
+  // folded corner
+  ctx.fillStyle = "rgba(255, 248, 238, 0.22)";
+  ctx.beginPath();
+  ctx.moveTo(206, 1);
+  ctx.lineTo(255, 50);
+  ctx.lineTo(206, 50);
+  ctx.closePath();
+  ctx.fill();
+
+  // format name
   ctx.fillStyle = "#fff8ef";
-  ctx.font = "800 70px system-ui";
-  ctx.fillText(label, 28, 370);
-  ctx.font = "600 22px system-ui";
-  ctx.globalAlpha = 0.78;
-  ctx.fillText(subtitle, 30, 266);
-  ctx.globalAlpha = 1;
+  ctx.font = "700 66px 'Space Grotesk', 'DM Sans', system-ui, sans-serif";
+  ctx.textAlign = "center";
+  ctx.fillText(label, 128, 178);
+
+  // rule + category
+  ctx.fillStyle = accent;
+  roundedRect(ctx, 108, 196, 40, 3, 1.5);
+  ctx.fill();
+
+  ctx.fillStyle = "rgba(255, 248, 239, 0.82)";
+  ctx.font = "600 15px system-ui, sans-serif";
+  ctx.fillText(subtitle.toUpperCase(), 128, 226);
+  ctx.textAlign = "left";
+
+  roundedRect(ctx, 1, 1, 254, 338, 26);
+  ctx.strokeStyle = "rgba(255, 248, 238, 0.16)";
+  ctx.lineWidth = 2;
+  ctx.stroke();
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
@@ -178,20 +239,50 @@ function makeDocumentTexture(label: string, subtitle: string, top: string, botto
   return texture;
 }
 
-function Phone() {
+/* ------------------------------------------------------------------ */
+/* model                                                               */
+/* ------------------------------------------------------------------ */
+
+const DOCUMENTS = [
+  ["PDF", "Papers", "#8a6a5f", "#433433", "#e8c9a8"],
+  ["EPUB", "Books", "#5f7f76", "#2f4643", "#a9d3c4"],
+  ["MOBI", "E-books", "#6f7059", "#3a3a2c", "#d8d3a4"],
+  ["FB2", "FictionBook", "#7a6379", "#3b2f3f", "#d2b3d0"],
+  ["DjVu", "Scans", "#8d7554", "#453725", "#e4c9a0"],
+  ["CBZ", "Comics", "#98666b", "#4b3034", "#eeb3b4"],
+  ["CBR", "Comics", "#8a5f55", "#402c28", "#e7b6a4"],
+  ["DOCX", "Office", "#5e7079", "#2f3a40", "#b9d3dd"],
+  ["PPTX", "Slides", "#7d6552", "#3c3026", "#e6c6a4"],
+  ["XLSX", "Sheets", "#54705c", "#2a3a30", "#b3dbc0"],
+  ["CSV", "Data", "#6b6a7d", "#343342", "#c6c3e0"],
+  ["MD", "Notes", "#9a6f52", "#47322a", "#f0c8a4"],
+  ["TeX", "Math", "#7d7860", "#3d3a2d", "#dcd6ad"],
+  ["HTML", "Web", "#6a6270", "#343039", "#cfbfd6"],
+  ["TXT", "Plain text", "#77705f", "#3a352d", "#ded2b4"],
+  ["aichat", "AI notes", "#7f6472", "#3b2d35", "#e0b9c8"],
+] as const;
+
+const OUTER_INDEXES = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+const INNER_INDEXES = [10, 11, 12, 13, 14, 15];
+
+function Phone({ lowPower }: { lowPower: boolean }) {
   const screen = useMemo(makeScreenTexture, []);
 
   return (
     <group>
-      <RoundedBox args={[2.25, 4.6, 0.24]} radius={0.28} smoothness={6}>
-        <meshPhysicalMaterial color="#201d1b" metalness={0.72} roughness={0.25} clearcoat={1} clearcoatRoughness={0.17} />
+      <RoundedBox args={[2.25, 4.6, 0.24]} radius={0.26} smoothness={lowPower ? 3 : 5}>
+        {lowPower ? (
+          <meshStandardMaterial color="#221f1d" metalness={0.62} roughness={0.34} />
+        ) : (
+          <meshPhysicalMaterial color="#201d1b" metalness={0.72} roughness={0.25} clearcoat={1} clearcoatRoughness={0.17} />
+        )}
       </RoundedBox>
       <mesh position={[0, 0, 0.126]}>
         <planeGeometry args={[2.05, 4.36]} />
         <meshBasicMaterial map={screen} toneMapped={false} />
       </mesh>
       <mesh position={[0, 2.02, 0.132]}>
-        <capsuleGeometry args={[0.045, 0.14, 4, 12]} />
+        <capsuleGeometry args={[0.045, 0.14, 3, 10]} />
         <meshBasicMaterial color="#171514" />
       </mesh>
       <mesh position={[-1.135, 0.1, 0]}>
@@ -202,77 +293,132 @@ function Phone() {
   );
 }
 
-const DOCUMENTS = [
-  ["PDF", "Papers", "#84665e", "#493a39"],
-  ["EPUB", "Books", "#607e77", "#344c4a"],
-  ["CBZ", "Comics", "#946c70", "#553b45"],
-  ["DOCX", "Office", "#64747e", "#35464f"],
-  ["TeX", "Math", "#8c8967", "#52513e"],
-  ["MD", "Notes", "#ae7958", "#67483a"],
-  ["AI", "Study", "#7f6b7c", "#493d4c"],
-  ["DjVu", "Scans", "#9b8155", "#5e4d39"],
-] as const;
+type DragState = { spin: number; velocity: number; dragging: boolean; lastX: number; lastY: number; tilt: number };
 
-function OrbitCards({ animate }: { animate: boolean }) {
-  const group = useRef<THREE.Group>(null!);
+/**
+ * Two counter-rotating rings of document cards. Cards always face the camera,
+ * so every format name stays readable as it travels around the phone.
+ */
+function DocumentRings({ animate, lowPower, drag }: { animate: boolean; lowPower: boolean; drag: DragState }) {
+  const { camera } = useThree();
+  const meshes = useRef<(THREE.Mesh | null)[]>([]);
   const textures = useMemo(
-    () => DOCUMENTS.map(([label, subtitle, top, bottom]) => makeDocumentTexture(label, subtitle, top, bottom)),
+    () => DOCUMENTS.map(([label, subtitle, top, bottom, accent]) => makeDocumentTexture(label, subtitle, top, bottom, accent)),
     [],
   );
 
-  useFrame((_, delta) => {
-    if (animate && group.current) group.current.rotation.y += delta * 0.085;
+  const outerCount = OUTER_INDEXES.length;
+  const innerCount = INNER_INDEXES.length;
+
+  useFrame((state, delta) => {
+    const step = Math.min(delta, 1 / 30) * 60;
+
+    if (animate) {
+      if (drag.dragging) {
+        drag.velocity *= Math.pow(0.86, step);
+      } else {
+        drag.spin += drag.velocity * step;
+        drag.velocity *= Math.pow(0.93, step);
+        // Constant idle drift keeps the scene alive without touching the CPU hard.
+        drag.spin += 0.0021 * step;
+      }
+    }
+
+    const time = state.clock.elapsedTime;
+    const camQuat = camera.quaternion;
+
+    DOCUMENTS.forEach((_document, index) => {
+      const mesh = meshes.current[index];
+      if (!mesh) return;
+
+      const outer = index < outerCount;
+      const ringIndex = outer ? index : index - outerCount;
+      const count = outer ? outerCount : innerCount;
+      const radiusX = outer ? 3.18 : 2.34;
+      const radiusZ = outer ? 1.62 : 1.18;
+      const depth = outer ? -3.15 : -5.05;
+      const direction = outer ? 1 : -0.62;
+      const baseAngle = (ringIndex / count) * Math.PI * 2 + (outer ? 0 : 0.32);
+      const angle = baseAngle + drag.spin * direction;
+
+      const x = Math.cos(angle) * radiusX;
+      const z = Math.sin(angle) * radiusZ + depth;
+      const bob = animate ? Math.sin(time * 0.62 + index * 1.7) * (lowPower ? 0.07 : 0.1) : 0;
+      const baseY = (outer ? 0 : -0.15) + Math.sin(index * 2.1) * (outer ? 0.52 : 0.34);
+
+      mesh.position.set(x, baseY + bob, z);
+
+      // Billboard toward the camera, with a small lean so it still feels 3D.
+      mesh.quaternion.copy(camQuat);
+      mesh.rotateY(Math.cos(angle) * 0.22);
+      mesh.rotateX(Math.sin(angle) * 0.1);
+
+      // Front cards read strongest; the ones behind the phone recede.
+      const front = (Math.sin(angle) + 1) / 2;
+      const material = mesh.material as THREE.MeshBasicMaterial;
+      material.opacity = outer ? 0.42 + front * 0.58 : 0.2 + front * 0.34;
+      const scale = (outer ? 1 : 0.8) * (0.9 + front * 0.12);
+      mesh.scale.setScalar(scale);
+      mesh.visible = !lowPower || outer || front > 0.12;
+    });
   });
 
   return (
-    // The group spins as a unit, so keep every card's *lowest* z on the far
-    // side of the phone. Otherwise the front of the ring sweeps over the screen.
-    <group ref={group} position={[0, 0, -3.15]} rotation={[0.12, 0, 0.05]}>
-      {textures.map((texture, index) => {
-        const angle = (index / textures.length) * Math.PI * 2;
-        const radius = 2.85;
-        const lift = Math.sin(index * 1.9) * 0.62;
-        return (
-          <Float key={DOCUMENTS[index][0]} speed={animate ? 1.1 : 0} rotationIntensity={animate ? 0.16 : 0} floatIntensity={animate ? 0.4 : 0}>
-            <mesh
-              position={[Math.cos(angle) * radius, lift, Math.sin(angle) * radius]}
-              rotation={[0, Math.PI / 2 - angle, 0]}
-            >
-              <planeGeometry args={[0.78, 1.02]} />
-              <meshBasicMaterial map={texture} transparent side={THREE.FrontSide} toneMapped={false} />
-            </mesh>
-          </Float>
-        );
-      })}
+    <group>
+      {DOCUMENTS.map(([label], index) => (
+        <mesh key={label} ref={(node) => { meshes.current[index] = node; }}>
+          <planeGeometry args={[0.78, 1.04]} />
+          <meshBasicMaterial
+            map={textures[index]}
+            transparent
+            opacity={0}
+            depthWrite={false}
+            side={THREE.DoubleSide}
+            toneMapped={false}
+          />
+        </mesh>
+      ))}
     </group>
   );
 }
 
+/** Thin orbit lines plus a bright traveller, so the ring visibly moves. */
 function OrbitRings({ animate }: { animate: boolean }) {
-  const inner = useRef<THREE.Mesh>(null!);
-  const outer = useRef<THREE.Mesh>(null!);
+  const group = useRef<THREE.Group>(null!);
+  const traveller = useRef<THREE.Mesh>(null!);
 
-  useFrame((_, delta) => {
-    if (!animate) return;
-    inner.current.rotation.z += delta * 0.14;
-    outer.current.rotation.z -= delta * 0.08;
+  useFrame((state, delta) => {
+    if (!animate || !group.current) return;
+    group.current.rotation.y += delta * 0.07;
+    if (traveller.current) {
+      const t = state.clock.elapsedTime * 0.42;
+      traveller.current.position.set(Math.cos(t) * 3.28, 0, Math.sin(t) * 1.72);
+    }
   });
 
   return (
-    <group position={[0, 0, -3.2]} rotation={[Math.PI / 2.2, 0, 0]}>
-      <mesh ref={inner}>
-        <torusGeometry args={[3.05, 0.008, 8, 180]} />
-        <meshBasicMaterial color="#d5b391" transparent opacity={0.38} />
+    <group ref={group} position={[0, 0, -3.2]} rotation={[Math.PI / 2.35, 0, 0]}>
+      <mesh>
+        <torusGeometry args={[3.28, 0.007, 6, lowseg()]} />
+        <meshBasicMaterial color="#d5b391" transparent opacity={0.34} />
       </mesh>
-      <mesh ref={outer}>
-        <torusGeometry args={[3.62, 0.005, 8, 180]} />
-        <meshBasicMaterial color="#a9c3b5" transparent opacity={0.24} />
+      <mesh rotation={[0, 0, 0.9]}>
+        <torusGeometry args={[3.72, 0.005, 6, lowseg()]} />
+        <meshBasicMaterial color="#a9c3b5" transparent opacity={0.2} />
+      </mesh>
+      <mesh ref={traveller}>
+        <sphereGeometry args={[0.045, 10, 10]} />
+        <meshBasicMaterial color="#f0d3ae" transparent opacity={0.9} />
       </mesh>
     </group>
   );
 }
 
-function Dust({ count = 320, animate }: { count?: number; animate: boolean }) {
+function lowseg() {
+  return typeof window !== "undefined" && window.innerWidth < 1024 ? 96 : 160;
+}
+
+function Dust({ count, animate }: { count: number; animate: boolean }) {
   const points = useRef<THREE.Points>(null!);
   const geometry = useMemo(() => {
     const positions = new Float32Array(count * 3);
@@ -295,56 +441,173 @@ function Dust({ count = 320, animate }: { count?: number; animate: boolean }) {
 
   return (
     <points ref={points} geometry={geometry}>
-      <pointsMaterial size={0.028} color="#e4c4a0" transparent opacity={0.58} sizeAttenuation depthWrite={false} />
+      <pointsMaterial size={0.03} color="#e4c4a0" transparent opacity={0.52} sizeAttenuation depthWrite={false} />
     </points>
   );
 }
 
-function SceneRig({ animate }: { animate: boolean }) {
+/** Keeps the phone nicely framed on portrait screens instead of shrinking. */
+function ResponsiveCamera() {
+  const { camera, size } = useThree();
+
+  useEffect(() => {
+    const aspect = size.width / Math.max(size.height, 1);
+    const z = aspect < 0.82 ? 8.55 : aspect < 1.15 ? 9.05 : 9.55;
+    camera.position.z = z;
+    camera.lookAt(0, 0, 0);
+    camera.updateProjectionMatrix();
+  }, [camera, size.width, size.height]);
+
+  return null;
+}
+
+function SceneRig({ animate, drag, lowPower }: { animate: boolean; drag: DragState; lowPower: boolean }) {
   const { camera, pointer } = useThree();
   const model = useRef<THREE.Group>(null!);
 
   useFrame((state) => {
-    camera.position.x += ((animate ? pointer.x * 0.62 : 0) - camera.position.x) * 0.035;
-    camera.position.y += ((animate ? pointer.y * 0.38 + 0.2 : 0.2) - camera.position.y) * 0.035;
-    camera.lookAt(0, 0, 0);
+    if (animate) {
+      camera.position.x += ((pointer.x * 0.5) - camera.position.x) * 0.04;
+      camera.position.y += ((pointer.y * 0.32 + 0.2) - camera.position.y) * 0.04;
+      camera.lookAt(0, 0, 0);
+    }
 
-    if (model.current && animate) {
-      const scroll = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1.1);
-      model.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.25) * 0.19 - 0.3 + scroll * 0.4;
-      model.current.position.y = -scroll * 0.52;
+    if (!model.current) return;
+    const scroll = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1);
+    const time = state.clock.elapsedTime;
+
+    if (animate) {
+      model.current.rotation.y = -0.28 + Math.sin(time * 0.24) * 0.14 + scroll * 0.34 + drag.velocity * 2.2;
+      model.current.rotation.x = Math.sin(time * 0.42) * 0.035 + drag.tilt * 0.12;
+      model.current.position.y = Math.sin(time * 0.8) * 0.06 - scroll * 0.45;
     }
   });
 
   return (
-    <group ref={model} rotation={[0, -0.3, 0]}>
-      <Float speed={animate ? 0.9 : 0} rotationIntensity={animate ? 0.12 : 0} floatIntensity={animate ? 0.34 : 0}>
-        <Phone />
-      </Float>
+    <group ref={model} rotation={[0, -0.28, 0]}>
+      <Phone lowPower={lowPower} />
     </group>
   );
 }
 
 export default function Scene3D() {
   const reducedMotion = useReducedMotion();
+  const lowPower = useLowPowerDevice();
   const animate = !reducedMotion;
 
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [hintVisible, setHintVisible] = useState(true);
+  const [inView, setInView] = useState(true);
+  const [documentHidden, setDocumentHidden] = useState(false);
+
+  const drag = useMemo<DragState>(
+    () => ({ spin: 0, velocity: 0, dragging: false, lastX: 0, lastY: 0, tilt: 0 }),
+    [],
+  );
+
+  // Drag to spin: horizontal drags rotate the rings, vertical drags still
+  // scroll the page thanks to `touch-action: pan-y` on the canvas.
+  useEffect(() => {
+    const element = wrapRef.current;
+    if (!element) return;
+
+    const onDown = (event: PointerEvent) => {
+      if (event.button !== 0 && event.pointerType === "mouse") return;
+      drag.dragging = true;
+      drag.lastX = event.clientX;
+      drag.lastY = event.clientY;
+      drag.velocity = 0;
+      setHintVisible(false);
+      element.setPointerCapture?.(event.pointerId);
+    };
+
+    const onMove = (event: PointerEvent) => {
+      if (!drag.dragging) return;
+      const dx = event.clientX - drag.lastX;
+      const dy = event.clientY - drag.lastY;
+      drag.lastX = event.clientX;
+      drag.lastY = event.clientY;
+      drag.spin += dx * 0.0055;
+      drag.velocity = dx * 0.0016;
+      drag.tilt = THREE.MathUtils.clamp(drag.tilt + dy * 0.0009, -0.5, 0.5);
+    };
+
+    const onUp = () => {
+      drag.dragging = false;
+      drag.tilt *= 0.4;
+    };
+
+    element.addEventListener("pointerdown", onDown);
+    element.addEventListener("pointermove", onMove);
+    element.addEventListener("pointerup", onUp);
+    element.addEventListener("pointercancel", onUp);
+    element.addEventListener("pointerleave", onUp);
+
+    return () => {
+      element.removeEventListener("pointerdown", onDown);
+      element.removeEventListener("pointermove", onMove);
+      element.removeEventListener("pointerup", onUp);
+      element.removeEventListener("pointercancel", onUp);
+      element.removeEventListener("pointerleave", onUp);
+    };
+  }, [drag]);
+
+  // Stop rendering while the hero is scrolled away or the tab is hidden.
+  useEffect(() => {
+    const element = wrapRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "120px" },
+    );
+    observer.observe(element);
+
+    const onVisibility = () => setDocumentHidden(document.hidden);
+    onVisibility();
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, []);
+
+  const frameloop = reducedMotion ? "demand" : inView && !documentHidden ? "always" : "never";
+
   return (
-    <Canvas
-      camera={{ position: [0, 0.35, 9.4], fov: 44 }}
-      dpr={[1, 1.5]}
-      frameloop={reducedMotion ? "demand" : "always"}
-      gl={{ antialias: true, alpha: true, powerPreference: "high-performance", stencil: false }}
-      style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
-    >
-      <ambientLight intensity={0.72} />
-      <directionalLight position={[4, 6, 5]} intensity={2} color="#fff2df" />
-      <pointLight position={[-5, -2, 3]} intensity={18} color="#b98667" />
-      <pointLight position={[5, -3, -2]} intensity={12} color="#91b8a9" />
-      <SceneRig animate={animate} />
-      <OrbitCards animate={animate} />
-      <OrbitRings animate={animate} />
-      <Dust animate={animate} />
-    </Canvas>
+    <div className="scene-stage" ref={wrapRef}>
+      <Canvas
+        camera={{ position: [0, 0.35, 9.55], fov: 44 }}
+        dpr={lowPower ? 1.25 : [1, 1.75]}
+        frameloop={frameloop}
+        gl={{
+          antialias: !lowPower,
+          alpha: true,
+          powerPreference: lowPower ? "default" : "high-performance",
+          stencil: false,
+        }}
+        performance={{ min: 0.6 }}
+        style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
+      >
+        <ResponsiveCamera />
+        <ambientLight intensity={lowPower ? 0.86 : 0.72} />
+        <directionalLight position={[4, 6, 5]} intensity={lowPower ? 1.7 : 2} color="#fff2df" />
+        {!lowPower && <pointLight position={[-5, -2, 3]} intensity={18} color="#b98667" />}
+        <pointLight position={[5, -3, -2]} intensity={lowPower ? 8 : 12} color="#91b8a9" />
+        <SceneRig animate={animate} drag={drag} lowPower={lowPower} />
+        <DocumentRings animate={animate} lowPower={lowPower} drag={drag} />
+        <OrbitRings animate={animate} />
+        <Dust count={lowPower ? 70 : 300} animate={animate} />
+      </Canvas>
+
+      <span className={`scene-drag-hint${hintVisible ? "" : " is-hidden"}`} aria-hidden={!hintVisible}>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 12a8 8 0 0 1 13.7-5.7M20 12a8 8 0 0 1-13.7 5.7" />
+          <path d="M17.7 2.5v3.8h-3.8M6.3 21.5v-3.8h3.8" />
+        </svg>
+        Drag to explore
+      </span>
+    </div>
   );
 }
