@@ -12,7 +12,7 @@
         "cssW": 633,
         "cssH": 700
       },
-      "fallbackShown": true,
+      "fallbackShown": false,
       "displayFont": "\"Space Grotesk Variable\", \"DM Sans Variable\", ui-sans-serif, system-ui, sans-serif",
       "serifFont": "\"Instrument Serif\", Georgia, serif",
       "fonts": [
