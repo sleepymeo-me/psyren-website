@@ -1,6 +1,6 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float, RoundedBox } from "@react-three/drei";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 function useReducedMotion() {
@@ -325,13 +325,12 @@ function SceneRig({ animate }: { animate: boolean }) {
   );
 }
 
-export default function Scene3D({ fallback }: { fallback?: ReactNode }) {
+export default function Scene3D() {
   const reducedMotion = useReducedMotion();
   const animate = !reducedMotion;
 
   return (
     <Canvas
-      fallback={fallback}
       camera={{ position: [0, 0.35, 9.4], fov: 44 }}
       dpr={[1, 1.5]}
       frameloop={reducedMotion ? "demand" : "always"}
