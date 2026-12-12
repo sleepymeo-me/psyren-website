@@ -1,0 +1,55 @@
+{
+  "errors": [],
+  "bad": [],
+  "checks": {
+    "desktopScene": {
+      "canvas": {
+        "w": 633,
+        "h": 700
+      },
+      "hintText": "Drag to explore",
+      "touchAction": "pan-y",
+      "cursor": "grab"
+    },
+    "dragMovedScene": true,
+    "hintHiddenAfterDrag": true,
+    "autoplay": {
+      "first": "true",
+      "after5s": "true",
+      "changed": false
+    },
+    "phoneScene": {
+      "canvas": {
+        "w": 449,
+        "h": 512
+      },
+      "hintText": "Drag to explore",
+      "touchAction": "pan-y",
+      "cursor": "grab"
+    },
+    "phonePerf": {
+      "backdropFilter": "none",
+      "noiseDisplay": "none",
+      "dpr": 2
+    },
+    "scrollFrameTiming": {
+      "frames": 125,
+      "avgMs": 20,
+      "p95Ms": 49.9,
+      "over50ms": 5
+    },
+    "phoneOverflow": {
+      "scrollWidth": 390,
+      "clientWidth": 390
+    },
+    "tabletScene": {
+      "canvas": {
+        "w": 837,
+        "h": 729
+      },
+      "hintText": "Drag to explore",
+      "touchAction": "pan-y",
+      "cursor": "grab"
+    }
+  }
+}
