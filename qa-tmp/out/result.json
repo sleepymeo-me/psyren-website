@@ -33,10 +33,10 @@
       "dpr": 2
     },
     "scrollFrameTiming": {
-      "frames": 111,
-      "avgMs": 22.7,
+      "frames": 119,
+      "avgMs": 21.8,
       "p95Ms": 50,
-      "over50ms": 3
+      "over50ms": 5
     },
     "phoneOverflow": {
       "scrollWidth": 390,
