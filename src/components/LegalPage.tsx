@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { PageHero, Reveal } from "./ui";
 import { SITE } from "../lib/site";
 
-export function LegalPage({ eyebrow, title, subtitle, toc, children, showDate = true }: {
-  eyebrow: string; title: string; subtitle?: string; toc: { id: string; label: string }[]; children: ReactNode; showDate?: boolean;
+export function LegalPage({ eyebrow, title, subtitle, toc, children }: {
+  eyebrow: string; title: string; subtitle?: string; toc: { id: string; label: string }[]; children: ReactNode;
 }) {
   return (
     <>
@@ -21,12 +21,10 @@ export function LegalPage({ eyebrow, title, subtitle, toc, children, showDate = 
         </aside>
         <Reveal>
           <article className="prose-legal glass rounded-3xl p-7 md:p-12">
-            {showDate && (
-              <div className="flex flex-wrap gap-3 mb-8 text-xs">
-                <span className="rounded-full bg-violet-500/10 text-violet-200 px-3 py-1 border border-violet-400/20">Effective Date: {SITE.effectiveDate}</span>
-                <span className="rounded-full bg-white/5 text-zinc-400 px-3 py-1 border border-white/10">Applies to Psyren v{SITE.version} for Android</span>
-              </div>
-            )}
+            <div className="mb-8 flex flex-wrap gap-3 text-xs">
+              <span className="rounded-full border border-clay/25 bg-clay/10 px-3 py-1 text-clay-soft">Psyren v{SITE.version}</span>
+              <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-zinc-400">For Android · {SITE.minAndroid}</span>
+            </div>
             {children}
           </article>
         </Reveal>

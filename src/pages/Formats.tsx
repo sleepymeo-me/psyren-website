@@ -2,19 +2,19 @@ import { PageHero, Reveal, TiltCard, GhostButton } from "../components/ui";
 
 const GROUPS = [
   {
-    title: "Documents & Books", color: "from-violet-500 to-indigo-600", blurb: "Reflowable e-books and fixed-layout documents with TOC, bookmarks and highlights.",
+    title: "Documents & Books", color: "from-clay to-plum", blurb: "Reflowable e-books and fixed-layout documents with TOC, bookmarks and highlights.",
     items: [["PDF", ".pdf", "Portable Document Format"], ["EPUB", ".epub", "Open e-book standard"], ["MOBI", ".mobi", "Mobipocket e-book"], ["FB2", ".fb2", "FictionBook XML"], ["DjVu", ".djvu", "Scanned documents"], ["CHM", ".chm", "Compiled HTML help"], ["RTF", ".rtf", "Rich Text Format"]],
   },
   {
-    title: "Office & Spreadsheets", color: "from-blue-500 to-cyan-500", blurb: "Open Word, PowerPoint and Excel files without an office suite.",
+    title: "Office & Spreadsheets", color: "from-stone to-sage", blurb: "Open Word, PowerPoint and Excel files without an office suite.",
     items: [["DOCX", ".docx", "Word document"], ["DOC", ".doc", "Legacy Word document"], ["PPTX", ".pptx", "PowerPoint slides"], ["XLSX", ".xlsx", "Excel workbook"], ["CSV", ".csv", "Comma-separated values"]],
   },
   {
-    title: "Comics & Manga", color: "from-pink-500 to-rose-600", blurb: "Smooth page-by-page reading in portrait or landscape.",
+    title: "Comics & Manga", color: "from-plum to-clay", blurb: "Smooth page-by-page reading in portrait or landscape.",
     items: [["CBZ", ".cbz", "Comic book ZIP archive"], ["CBR", ".cbr", "Comic book RAR archive"]],
   },
   {
-    title: "Markup, Code & Study Notes", color: "from-emerald-500 to-teal-500", blurb: "Read and edit in-app with live reload. Math and diagrams rendered natively.",
+    title: "Markup, Code & Study Notes", color: "from-sage to-stone", blurb: "Read and edit in-app with live reload. Math and diagrams rendered natively.",
     items: [["Markdown", ".md", "GFM tables, code, Mermaid"], ["LaTeX", ".tex", "Math equations & documents"], ["HTML", ".html", "Web pages, offline"], ["Plain Text", ".txt", "Any UTF-8 text"], ["AI Chat Notes", ".aichat", "Psyren study-note format"]],
   },
 ];
@@ -46,10 +46,10 @@ export default function Formats() {
                             {ext.replace(".", "").toUpperCase().slice(0, 4)}
                             <span className="absolute top-0 right-0 w-3 h-3 bg-white/30 rounded-bl-md" />
                           </span>
-                          {editable && <span className="text-[10px] rounded-full bg-amber-400/15 text-amber-200 px-2 py-0.5 border border-amber-300/20" title="Editable in Psyren">✎ Edit</span>}
+                          {editable && <span className="text-[10px] rounded-full bg-sand/12 text-sand px-2 py-0.5 border border-sand/25" title="Editable in Psyren">✎ Edit</span>}
                         </div>
                         <h3 className="mt-4 text-white font-semibold">{name}</h3>
-                        <p className="font-mono text-xs text-violet-300 mt-0.5">{ext}</p>
+                        <p className="font-mono text-xs text-clay-soft mt-0.5">{ext}</p>
                         <p className="text-sm text-zinc-500 mt-2">{desc}</p>
                       </div>
                     </TiltCard>
@@ -60,7 +60,7 @@ export default function Formats() {
           </section>
         ))}
         <Reveal className="text-center pt-6">
-          <p className="text-zinc-400 mb-6">Downloaded a file that ends in <code className="font-mono text-violet-200">.bin</code>? Psyren's download manager detects the real type and repairs it automatically.</p>
+          <p className="text-zinc-400 mb-6">Downloaded a file that ends in <code className="font-mono text-clay-soft">.bin</code>? Psyren's download manager detects the real type and repairs it automatically.</p>
           <GhostButton to="/releases">See v15.0.0 release notes</GhostButton>
         </Reveal>
       </div>

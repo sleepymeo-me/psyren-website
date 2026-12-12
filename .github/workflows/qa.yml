@@ -1,0 +1,110 @@
+name: Visual QA (temporary)
+
+on:
+  push:
+    branches: [arena/bb8aa577-psyren-website]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:pages
+      - name: Install browser
+        run: |
+          npm i --no-save playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Serve the Pages artifact at its project path
+        run: |
+          mkdir -p /tmp/site && cp -a dist /tmp/site/psyren-website
+          cat > /tmp/serve.cjs <<'EOF'
+          const http = require("http"); const fs = require("fs"); const path = require("path");
+          const root = "/tmp/site";
+          const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".woff": "font/woff", ".txt": "text/plain", ".xml": "application/xml", ".svg": "image/svg+xml" };
+          http.createServer((req, res) => {
+            const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+            let f = path.join(root, p);
+            if (p.endsWith("/")) f = path.join(f, "index.html");
+            if (!f.startsWith(root) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) {
+              const fb = path.join(root, "psyren-website", "404.html");
+              res.writeHead(404, { "Content-Type": "text/html; charset=utf-8" }); res.end(fs.readFileSync(fb)); return;
+            }
+            res.writeHead(200, { "Content-Type": mime[path.extname(f)] || "application/octet-stream" });
+            fs.createReadStream(f).pipe(res);
+          }).listen(4181, "0.0.0.0", () => console.log("serving"));
+          EOF
+          node /tmp/serve.cjs &
+          sleep 1
+      - name: Screenshot and assert
+        run: |
+          cat > /tmp/qa.mjs <<'EOF'
+          import { chromium } from "playwright";
+          import fs from "node:fs";
+          const BASE = "http://127.0.0.1:4181/psyren-website/";
+          fs.mkdirSync("/tmp/media", { recursive: true });
+          const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+          const page = await browser.newPage({ viewport: { width: 1440, height: 960 } });
+          const errors = [];
+          const bad = [];
+          page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+          page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
+          page.on("response", (r) => { if (r.status() >= 400) bad.push(r.status() + " " + r.url()); });
+          await page.goto(BASE, { waitUntil: "networkidle" });
+          await page.waitForTimeout(5000);
+          const info = await page.evaluate(() => {
+            const c = document.querySelector(".hero-stage canvas");
+            const r = c?.getBoundingClientRect();
+            const fonts = ["DM Sans Variable", "Space Grotesk Variable", "Instrument Serif"]
+              .map((f) => ({ f, loaded: document.fonts.check(`16px "${f}"`) }));
+            return {
+              canvas: c ? { w: c.width, h: c.height, cssW: Math.round(r.width), cssH: Math.round(r.height) } : null,
+              fallback: !!document.querySelector(".product-showcase"),
+              titleFont: getComputedStyle(document.querySelector(".hero-title")).fontFamily,
+              serifFont: getComputedStyle(document.querySelector(".hero-title em")).fontFamily,
+              fonts, h1: document.querySelector("h1")?.innerText,
+            };
+          });
+          const shotA = await page.screenshot({ clip: { x: 720, y: 180, width: 700, height: 620 } });
+          await page.waitForTimeout(1100);
+          const shotB = await page.screenshot({ clip: { x: 720, y: 180, width: 700, height: 620 } });
+          const moving = Buffer.compare(shotA, shotB) !== 0;
+          await page.screenshot({ path: "/tmp/media/desktop-fold.png" });
+          await page.evaluate(() => window.scrollTo(0, 900));
+          await page.waitForTimeout(1200);
+          await page.screenshot({ path: "/tmp/media/desktop-features.png" });
+          await page.evaluate(() => window.scrollTo(0, 2200));
+          await page.waitForTimeout(1200);
+          await page.screenshot({ path: "/tmp/media/desktop-paste.png" });
+          await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+          await page.waitForTimeout(1200);
+          await page.screenshot({ path: "/tmp/media/desktop-footer.png" });
+          await page.goto(BASE + "formats", { waitUntil: "networkidle" });
+          await page.waitForTimeout(1500);
+          await page.screenshot({ path: "/tmp/media/formats.png" });
+          const deepOk = (await page.locator("h1").innerText()).length > 3;
+          const mobile = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
+          await mobile.goto(BASE, { waitUntil: "networkidle" });
+          await mobile.waitForTimeout(4500);
+          await mobile.screenshot({ path: "/tmp/media/mobile-fold.png" });
+          await mobile.evaluate(() => window.scrollTo(0, 760));
+          await mobile.waitForTimeout(1000);
+          await mobile.screenshot({ path: "/tmp/media/mobile-features.png" });
+          const overflow = await mobile.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+          console.log(JSON.stringify({ info, moving, deepOk, overflow, errors, bad }, null, 2));
+          await browser.close();
+          EOF
+          node /tmp/qa.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-media
+          path: /tmp/media

@@ -1,5 +1,6 @@
 import { LegalPage } from "../components/LegalPage";
 import { Mail } from "../components/ui";
+import { Link } from "../lib/router";
 import { SITE } from "../lib/site";
 
 const TOC = [
@@ -11,6 +12,9 @@ const TOC = [
 ];
 
 const FONTS = [
+  ["DM Sans", "SIL Open Font License 1.1"],
+  ["Space Grotesk", "SIL Open Font License 1.1"],
+  ["Instrument Serif", "SIL Open Font License 1.1"],
   ["Noto Sans", "SIL Open Font License 1.1"],
   ["Hind Siliguri", "SIL Open Font License 1.1"],
   ["Liberation Fonts", "SIL Open Font License 1.1"],
@@ -41,7 +45,7 @@ export default function Attributions() {
       <ul>
         {FONTS.map(([n, l]) => <li key={n}><strong>{n}</strong> — {l}</li>)}
       </ul>
-      <p>Fonts are redistributed unmodified under their respective licenses. Full license texts are included within the app under <strong>Settings → About → Open-Source Licenses</strong>.</p>
+      <p>This website uses DM Sans, Space Grotesk and Instrument Serif. Their SIL Open Font License 1.1 notices are available here: <Link to="/licenses/OFL-DM-Sans.txt" target="_blank" rel="noopener noreferrer">DM Sans</Link>, <Link to="/licenses/OFL-Space-Grotesk.txt" target="_blank" rel="noopener noreferrer">Space Grotesk</Link> and <Link to="/licenses/OFL-Instrument-Serif.txt" target="_blank" rel="noopener noreferrer">Instrument Serif</Link>. App fonts are distributed under their respective licenses; full app license texts are available under <strong>Settings → About → Open-Source Licenses</strong>.</p>
 
       <h2 id="libraries">4. Open-Source Libraries</h2>
       <p>Psyren incorporates open-source software components, including:</p>
