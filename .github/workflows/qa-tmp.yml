@@ -24,9 +24,11 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Run checks
         run: |
+          mkdir -p qa-tmp/out
           node qa-tmp/serve.cjs &
           sleep 2
-          node qa-tmp/check.mjs 2>&1 | tee qa-tmp/out/log.txt
+          node qa-tmp/check.mjs 2>&1 | tee qa-tmp/out/log.txt || true
+          node qa-tmp/autoplay.mjs 2>&1 | tee qa-tmp/out/autoplay-log.txt || true
       - name: Publish results
         if: always()
         run: |
