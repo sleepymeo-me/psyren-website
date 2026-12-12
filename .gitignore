@@ -13,3 +13,6 @@ node_modules/
 # visual QA output (kept on disk, not shipped)
 /qa/
 /qa-live.txt
+
+# live QA output
+/live-qa/

@@ -1,0 +1,33 @@
+name: Live visual QA (temporary)
+
+on:
+  push:
+    branches: [arena/cca27470-psyren-website]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Capture the live site
+        run: node scripts/live-qa.mjs
+      - name: Report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr comment 7 --body "$(cat live-qa/report.md)" || echo "report unavailable in comments"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: live-qa
+          path: live-qa
