@@ -6,18 +6,30 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   check:
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/bb8aa577-psyren-website
       - name: Probe the published site
         run: |
-          for path in "" "formats" "formats/" "privacy-policy" "licenses/OFL-DM-Sans.txt" "sitemap.xml" "404.html" "assets/does-not-exist.js"; do
+          : > qa-live.txt
+          for path in "" "formats" "formats/" "privacy-policy" "licenses/OFL-DM-Sans.txt" "sitemap.xml" "404.html" "assets/missing.js"; do
             url="https://sleepymeo-me.github.io/psyren-website/$path"
-            code=$(curl -sS -o /tmp/body -w '%{http_code}' -L "$url" || echo "ERR")
+            code=$(curl -sS -o /tmp/body -w '%{http_code}' -L "$url" || echo ERR)
             size=$(wc -c < /tmp/body 2>/dev/null || echo 0)
             title=$(grep -o '<title>[^<]*' /tmp/body 2>/dev/null | head -1 || true)
-            echo "$code $size $url | $title"
+            printf '%s %s %s | %s\n' "$code" "$size" "$url" "$title" >> qa-live.txt
           done
+          cat qa-live.txt
+      - name: Publish the probe result
+        run: |
+          git config user.name "Psyren QA"
+          git config user.email "qa@users.noreply.github.com"
+          git add -f qa-live.txt
+          git commit -m "chore: live URL probe [skip ci]" || echo "no change"
+          git push origin HEAD:arena/bb8aa577-psyren-website
