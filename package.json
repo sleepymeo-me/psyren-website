@@ -1,18 +1,32 @@
 {
-  "name": "psyren-website",
-  "version": "2.1.0",
+  "name": "react-vite-tailwind",
   "private": true,
+  "version": "0.0.0",
   "type": "module",
-  "description": "Psyren's static website and learning hub. No production build required.",
   "scripts": {
-    "check": "python3 tests/check_site.py && node --check site.js && node --check theme.js && python3 scripts/version_assets.py --check",
-    "test": "playwright test",
-    "preview": "python3 -m http.server 3000 --bind 0.0.0.0",
-    "build": "python3 scripts/build_site.py",
-    "version:assets": "python3 scripts/version_assets.py"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@types/three": "^0.187.0",
+    "clsx": "2.1.1",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "tailwind-merge": "3.4.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.11.0",
-    "@playwright/test": "^1.58.0"
+    "@tailwindcss/vite": "4.1.17",
+    "@types/node": "22.19.17",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.1.1",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.3.7",
+    "vite-plugin-singlefile": "2.3.0"
   }
 }
