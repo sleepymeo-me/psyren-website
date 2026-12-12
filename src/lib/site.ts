@@ -1,14 +1,17 @@
+const pagesBase = import.meta.env.PROD
+  ? new URL(import.meta.env.BASE_URL, "https://sleepymeo-me.github.io").toString().replace(/\/$/, "")
+  : "https://psyrenapp.com";
+
 export const SITE = {
   name: "Psyren",
   version: "15.0.0",
   minAndroid: "Android 8.0+ (API 26+)",
-  playUrl: "[Google Play Store Link]",
-  // Set to true once the Play Store listing is live and playUrl holds a real URL.
+  // Set the real store URL here once the Play listing is live.
+  playUrl: "",
   playLive: false,
   supportEmail: "support@psyrenapp.com",
   legalEmail: "legal@psyrenapp.com",
-  effectiveDate: "[Effective Date]",
-  domain: "https://psyrenapp.com",
+  domain: pagesBase,
 };
 
 export const NAV = [
@@ -34,6 +37,7 @@ export const META: Record<string, { title: string; description: string }> = {
   "/faq": { title: "FAQ & Help Center — Psyren", description: "Answers about offline use, privacy, languages, math notation, A4 PDF export and managing local storage in Psyren." },
   "/support": { title: "Contact & Support — Psyren", description: "Reach the official Psyren support channel for bug reports, feature requests and policy inquiries." },
   "/privacy-policy": { title: "Privacy Policy — Psyren", description: "How Psyren handles your data: on-device processing, no data selling, optional network features and full user control." },
+  "/privacy": { title: "Privacy Policy — Psyren", description: "How Psyren handles your data: on-device processing, no data selling, optional network features and full user control." },
   "/terms": { title: "Terms of Service — Psyren", description: "The terms that govern your use of the Psyren Android application." },
   "/data-safety": { title: "Data Safety & Permissions — Psyren", description: "Psyren's Google Play Data Safety summary and plain-English permission explanations." },
   "/attributions": { title: "Content & Open-Source Notices — Psyren", description: "Copyright notice, DMCA contact and acknowledgements for open-source fonts and libraries bundled with Psyren." },

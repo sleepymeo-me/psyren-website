@@ -39,7 +39,7 @@ export default function Faq() {
       <div className="max-w-3xl mx-auto px-6 space-y-3">
         {FAQS.map((f, i) => <Item key={f.q} {...f} i={i} />)}
         <Reveal className="pt-10 text-center text-zinc-400">
-          Still stuck? Email <Mail email={SITE.supportEmail} className="text-cyan-300 hover:underline" /> or visit <Link to="/support" className="text-white underline underline-offset-4">Support</Link>.
+          Still stuck? Email <Mail email={SITE.supportEmail} className="text-sage hover:underline" /> or visit <Link to="/support" className="text-white underline underline-offset-4">Support</Link>.
         </Reveal>
       </div>
     </>

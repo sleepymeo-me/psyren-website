@@ -44,7 +44,7 @@ export default function DataSafety() {
                 {SUMMARY.map(([c, s, d]) => (
                   <tr key={c} className="border-b border-white/5 last:border-0">
                     <th scope="row" className="p-5 text-left text-white font-medium">{c}</th>
-                    <td className="p-5"><span className="inline-block rounded-full bg-emerald-400/15 text-emerald-300 border border-emerald-400/20 px-3 py-1 text-xs font-semibold whitespace-nowrap">{s}</span></td>
+                    <td className="p-5"><span className="inline-block rounded-full bg-sage/12 text-sage border border-sage/25 px-3 py-1 text-xs font-semibold whitespace-nowrap">{s}</span></td>
                     <td className="p-5 text-zinc-400">{d}</td>
                   </tr>
                 ))}
@@ -59,7 +59,7 @@ export default function DataSafety() {
             {PERMS.map(([name, tech, why]) => (
               <li key={name} className="glass rounded-3xl p-6">
                 <h3 className="text-white font-semibold">{name}</h3>
-                <p className="font-mono text-xs text-violet-300 mt-1">{tech}</p>
+                <p className="font-mono text-xs text-clay-soft mt-1">{tech}</p>
                 <p className="text-zinc-400 text-sm mt-3 leading-relaxed"><span className="text-zinc-200">Why it's needed: </span>{why}</p>
               </li>
             ))}
@@ -67,7 +67,7 @@ export default function DataSafety() {
           <p className="text-xs text-zinc-500 mt-5">Exact permission names may vary slightly by Android version. Psyren never requests contacts, location, camera, microphone or SMS access.</p>
         </Reveal>
 
-        <Reveal className="text-center text-zinc-400">Full details in our <Link to="/privacy-policy" className="text-cyan-300 underline underline-offset-4">Privacy Policy</Link>.</Reveal>
+        <Reveal className="text-center text-zinc-400">Full details in our <Link to="/privacy-policy" className="text-sage underline underline-offset-4">Privacy Policy</Link>.</Reveal>
       </div>
     </>
   );

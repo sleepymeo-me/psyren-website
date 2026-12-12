@@ -6,9 +6,21 @@ import { Link } from "../lib/router";
 export function Reveal({ children, className = "", delay = 0, as: Tag = "div" }: { children: ReactNode; className?: string; delay?: number; as?: "div" | "section" | "li" | "article" }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
-    const el = ref.current; if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { el.classList.add("in"); io.disconnect(); } }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-    io.observe(el); return () => io.disconnect();
+    const el = ref.current;
+    if (!el) return;
+    if (!("IntersectionObserver" in window)) {
+      el.classList.add("in");
+      return;
+    }
+
+    const io = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        el.classList.add("in");
+        io.disconnect();
+      }
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    io.observe(el);
+    return () => io.disconnect();
   }, []);
   return <Tag ref={ref as never} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</Tag>;
 }
@@ -31,7 +43,7 @@ export function TiltCard({ children, className = "", max = 10 }: { children: Rea
         className={`relative h-full rounded-3xl glass overflow-hidden transition-transform duration-300 ease-out will-change-transform ${className}`}
         style={{ transform: `rotateX(${s.rx}deg) rotateY(${s.ry}deg) translateZ(0)`, transformStyle: "preserve-3d" }}
       >
-        <div className="pointer-events-none absolute inset-0 transition-opacity duration-300" style={{ opacity: s.on ? 1 : 0, background: `radial-gradient(500px circle at ${s.mx}% ${s.my}%, rgba(139,92,246,.18), transparent 40%)` }} />
+        <div className="pointer-events-none absolute inset-0 transition-opacity duration-300" style={{ opacity: s.on ? 1 : 0, background: `radial-gradient(500px circle at ${s.mx}% ${s.my}%, rgba(201,162,125,.14), transparent 42%)` }} />
         <div style={{ transform: "translateZ(30px)" }} className="relative h-full">{children}</div>
       </div>
     </div>
@@ -41,6 +53,7 @@ export function TiltCard({ children, className = "", max = 10 }: { children: Rea
 /* Google Play CTA (with Coming Soon fallback) */
 export function PlayButton({ size = "lg" }: { size?: "lg" | "md" }) {
   const pad = size === "lg" ? "px-6 py-3.5" : "px-5 py-2.5";
+  const listingUrl = SITE.playLive && SITE.playUrl ? SITE.playUrl : null;
   const inner = (
     <>
       <svg viewBox="0 0 24 24" className="w-6 h-6 shrink-0" aria-hidden="true">
@@ -50,15 +63,15 @@ export function PlayButton({ size = "lg" }: { size?: "lg" | "md" }) {
         <path fill="#fbbf24" d="M20.4 10.6c.8.4.8 2.4 0 2.8l-3.3 1.9-3.3-3.3 3.3-3.3 3.3 1.9Z" />
       </svg>
       <span className="text-left leading-tight">
-        <span className="block text-[10px] uppercase tracking-[0.18em] text-zinc-500">{SITE.playLive ? "Get it on" : "Coming soon on"}</span>
+        <span className="block text-[10px] uppercase tracking-[0.18em] text-zinc-500">{listingUrl ? "Get it on" : "Coming soon on"}</span>
         <span className="block font-semibold text-zinc-900">Google Play</span>
       </span>
     </>
   );
-  const cls = `group inline-flex items-center gap-3 ${pad} rounded-2xl bg-white hover:bg-zinc-100 shadow-[0_10px_40px_-10px_rgba(139,92,246,.7)] transition-all hover:-translate-y-0.5`;
-  return SITE.playLive
-    ? <a href={SITE.playUrl} target="_blank" rel="noopener noreferrer" className={cls} aria-label="Get Psyren on Google Play">{inner}</a>
-    : <span className={cls} role="note" aria-label={`Coming soon on Google Play — ${SITE.playUrl}`} title={SITE.playUrl}>{inner}</span>;
+  const cls = `group inline-flex items-center gap-3 ${pad} rounded-2xl bg-white hover:bg-zinc-100 shadow-[0_10px_40px_-10px_rgba(185,134,103,.45)] transition-all hover:-translate-y-0.5`;
+  return listingUrl
+    ? <a href={listingUrl} target="_blank" rel="noopener noreferrer" className={cls} aria-label="Get Psyren on Google Play">{inner}</a>
+    : <span className={cls} role="note" aria-label="Psyren is coming soon to Google Play">{inner}</span>;
 }
 
 export function GhostButton({ to, children }: { to: string; children: ReactNode }) {
@@ -72,8 +85,8 @@ export function GhostButton({ to, children }: { to: string; children: ReactNode 
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 text-xs font-medium text-violet-200">
-      <span className="relative flex w-2 h-2"><span className="absolute inset-0 rounded-full bg-violet-400" style={{ animation: "pulse-ring 1.8s ease-out infinite" }} /><span className="relative w-2 h-2 rounded-full bg-violet-400" /></span>
+    <span className="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 text-xs font-medium text-clay-soft">
+      <span className="relative flex w-2 h-2"><span className="absolute inset-0 rounded-full bg-clay-soft" style={{ animation: "pulse-ring 1.8s ease-out infinite" }} /><span className="relative w-2 h-2 rounded-full bg-clay-soft" /></span>
       {children}
     </span>
   );
@@ -83,7 +96,7 @@ export function PageHero({ eyebrow, title, subtitle }: { eyebrow: string; title:
   return (
     <header className="relative pt-36 pb-16 md:pt-44 md:pb-20 overflow-hidden">
       <div className="absolute inset-0 grid-bg" />
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-violet-600/20 blur-[120px]" />
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full bg-clay/20 blur-[120px]" />
       <div className="relative max-w-5xl mx-auto px-6 text-center">
         <Reveal><Eyebrow>{eyebrow}</Eyebrow></Reveal>
         <Reveal delay={80}><h1 className="mt-6 text-4xl md:text-6xl font-semibold tracking-tight text-gradient leading-[1.05]">{title}</h1></Reveal>
@@ -94,5 +107,5 @@ export function PageHero({ eyebrow, title, subtitle }: { eyebrow: string; title:
 }
 
 export function Mail({ email, className = "" }: { email: string; className?: string }) {
-  return <a href={`mailto:${email}`} className={className}>[{email}]</a>;
+  return <a href={`mailto:${email}`} className={className}>{email}</a>;
 }

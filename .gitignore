@@ -1,0 +1,14 @@
+# dependencies
+node_modules/
+
+# production builds
+/dist/
+/out/
+
+# local tooling caches
+.vite/
+*.log
+.DS_Store
+
+# visual QA output (kept on disk, not shipped)
+/qa/

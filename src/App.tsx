@@ -51,13 +51,18 @@ function Routes() {
   const Page = ROUTES[path] ?? NotFound;
 
   useEffect(() => {
-    const m = META[path] ?? { title: "Page not found — Psyren", description: META["/"].description };
-    document.title = m.title;
-    setMeta('meta[name="description"]', "content", m.description);
-    setMeta('meta[property="og:title"]', "content", m.title);
-    setMeta('meta[property="og:description"]', "content", m.description);
-    setMeta('meta[property="og:url"]', "content", SITE.domain + (path === "/" ? "/" : path));
-    setMeta('link[rel="canonical"]', "href", SITE.domain + (path === "/" ? "/" : path));
+    const canonicalPath = path === "/privacy" ? "/privacy-policy" : path;
+    const meta = META[path] ?? { title: "Page not found — Psyren", description: META["/"].description };
+    const url = SITE.domain + (canonicalPath === "/" ? "/" : canonicalPath);
+
+    document.title = meta.title;
+    setMeta('meta[name="description"]', "content", meta.description);
+    setMeta('meta[property="og:title"]', "content", meta.title);
+    setMeta('meta[property="og:description"]', "content", meta.description);
+    setMeta('meta[property="og:url"]', "content", url);
+    setMeta('meta[name="twitter:title"]', "content", meta.title);
+    setMeta('meta[name="twitter:description"]', "content", meta.description);
+    setMeta('link[rel="canonical"]', "href", url);
   }, [path]);
 
   return <Layout><Page key={path} /></Layout>;
