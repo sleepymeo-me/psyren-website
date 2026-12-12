@@ -5,10 +5,11 @@
   "type": "module",
   "description": "Psyren's static website and learning hub. No production build required.",
   "scripts": {
-    "check": "python3 tests/check_site.py && node --check site.js && node --check theme.js",
+    "check": "python3 tests/check_site.py && node --check site.js && node --check theme.js && python3 scripts/version_assets.py --check",
     "test": "playwright test",
     "preview": "python3 -m http.server 3000 --bind 0.0.0.0",
-    "build": "python3 scripts/build_site.py"
+    "build": "python3 scripts/build_site.py",
+    "version:assets": "python3 scripts/version_assets.py"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.0",

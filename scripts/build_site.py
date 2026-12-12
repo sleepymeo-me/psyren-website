@@ -21,7 +21,7 @@ OUTPUT.mkdir()
 for source in ROOT.glob("*.html"):
     content = source.read_text()
     content = re.sub(
-        r'((?:href|src)=")((?:site|theme|legal)\.(?:css|js))(")',
+        r'((?:href|src)=")((?:site|theme|legal)\.(?:css|js))(?:\?v=[^"\s]*)?(")',
         lambda match: f'{match[1]}{match[2]}?v={version}{match[3]}',
         content,
     )

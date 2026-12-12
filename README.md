@@ -11,7 +11,7 @@ A redesigned, local-first Android app website with a single-violet-accent visual
 
 ## Architecture
 
-Production is **static HTML, CSS, and vanilla JavaScript**. There is no framework runtime, backend, database, or login. The source can be served directly without a build. Production GitHub Pages publishing uses the small Python build script below to select only public files and version CSS/JavaScript URLs.
+Production is **static HTML, CSS, and vanilla JavaScript**. There is no framework runtime, backend, database, or login. The source can be served directly without a build. The existing GitHub Pages deployment publishes `main` at the repository root. The source HTML contains content-fingerprinted CSS/JavaScript URLs, so this deployment does not require additional Pages settings or a build service. An optional Python build script can also assemble only public files for other hosting setups.
 
 - `theme.css` — Shared semantic palette tokens and the accessible theme switch. Violet is the only accent; green/tan feature treatments have been replaced with neutral surfaces.
 - `theme.js` — Early theme initialization, saved preferences, system preference changes, cross-tab synchronization, and storage-denied fallback. Loaded before styles to avoid flashing the wrong theme.
@@ -70,13 +70,17 @@ The offline study starter embeds the same theme CSS and JavaScript instead of lo
 
 ## Versioned production deployment
 
-`.github/workflows/pages.yml` publishes only pushes to `main` (or a manually dispatched run). Set **Settings → Pages → Source** to **GitHub Actions** for this workflow. It validates local references, builds the public artifact, uploads it, and deploys it to the `github-pages` environment. It does not publish tests, development dependencies, or repository internals.
+The existing Pages source is **Deploy from a branch → main → / (root)**. Keep that source for this repository; merging to main triggers GitHub's existing Pages build. No custom workflow or new deployment permissions are needed.
+
+After editing shared CSS or JavaScript, run `npm run version:assets` before committing. `scripts/version_assets.py` fingerprints the shared files, updates their query strings across the public HTML pages, and writes `version.json`. The static check fails if these references are stale.
+
+For an optional public-files-only deployment artifact, run:
 
 ```sh
 npm run build
 python3 -m http.server 3000 --bind 0.0.0.0 --directory site-dist
 ```
 
-`scripts/build_site.py` recreates the ignored `site-dist/` folder. Each root HTML page gets commit-versioned stylesheet/script URLs and a `psyren-build` meta tag. The public `version.json` records the release, commit, and build time. The footer identifies this design as **Psyren 2.1 · Light & dark**, making an old document easier to distinguish from the current release.
+`scripts/build_site.py` recreates the ignored `site-dist/` folder. Each root HTML page gets commit-versioned stylesheet/script URLs and a `psyren-build` meta tag. The artifact’s `version.json` records the release, commit, and build time; the root manifest records the release and asset fingerprint. The footer identifies this design as **Psyren 2.1 · Light & dark**, making an old document easier to distinguish from the current release.
 
 Versioned assets prevent an old CSS/JavaScript cache from being reused by new HTML. They cannot forcibly replace an already-open tab's cached HTML; reload or open a new tab if an old document remains visible.

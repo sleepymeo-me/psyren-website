@@ -210,7 +210,7 @@ test("saved dark mode is applied before styles can render", async ({
 }) => {
   await page.addInitScript(() => localStorage.setItem("psyren-theme", "dark"));
   let themeAtStylesheet;
-  await page.route("**/theme.css", async (route) => {
+  await page.route("**/theme.css*", async (route) => {
     themeAtStylesheet = await page.evaluate(
       () => document.documentElement.dataset.theme,
     );
