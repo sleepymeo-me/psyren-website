@@ -1,240 +1,448 @@
 <!doctype html>
-<html lang="en" data-theme="light">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Psyren (com.psyren.reader)</title>
-  <meta name="description" content="Official Google Play Store Privacy Policy and Data Safety documentation for Psyren Android App (com.psyren.reader)." />
-  <link rel="icon" type="image/png" href="assets/psyren-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body class="legal-page">
-  <a class="skip-link" href="#main-content">Skip to content</a>
-  <div class="legal-topline"><span>✳</span> THE IMPORTANT STUFF, MADE CLEAR <a href="index.html">Back to Psyren ↗</a></div>
-  <header class="site-header">
-    <div class="wrap nav-row">
-      <a class="brand" href="index.html">
-        <img src="assets/psyren-icon.png" alt="Psyren" width="28" height="28" />
-        <span>psyren<span class="legal-brand-dot">.</span></span>
-      </a>
-      <nav id="navLinks" class="nav-links" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="privacy.html" class="active">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="data-deletion.html">Data Deletion</a>
-      </nav>
-      <div class="nav-right">
-        <a class="legal-download" href="https://play.google.com/store/apps/details?id=com.psyren.reader" target="_blank" rel="noopener noreferrer">Get Psyren <span>↗</span></a>
-        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme"></button>
-        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — Psyren (com.psyren.reader)</title>
+    <meta
+      name="description"
+      content="Official Google Play Store Privacy Policy and Data Safety documentation for Psyren Android App (com.psyren.reader)."
+    />
+    <meta name="theme-color" content="#faf9f6" />
+    <meta
+      property="og:title"
+      content="Privacy Policy — Psyren (com.psyren.reader)"
+    />
+    <meta
+      property="og:description"
+      content="Official Google Play Store Privacy Policy and Data Safety documentation for Psyren Android App (com.psyren.reader)."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="assets/psyren-icon.png" type="image/png" />
+    <link rel="stylesheet" href="site.css" />
+    <script src="site.js" defer></script>
+    <link rel="stylesheet" href="legal.css" />
+  </head>
+  <body class="legal-page">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="announcement">
+      <span class="dot"></span> A little less clutter. A lot more possibility.
+      <a href="how-to-use.html"
+        >Meet your new study companion <span aria-hidden="true">↗</span></a
+      >
     </div>
-  </header>
-
-  <main id="main-content" class="wrap doc-layout">
-    <aside class="doc-toc" aria-label="Privacy policy sections">
-      <span class="toc-label">ON THIS PAGE</span>
-      <a href="#overview">1. Local-First Architecture</a>
-      <a href="#website">2. Static Website Privacy</a>
-      <a href="#data-safety">3. Google Play Data Safety</a>
-      <a href="#on-device">4. On-Device Data</a>
-      <a href="#permissions">5. Android Permissions</a>
-      <a href="#optional-online">6. Optional Online Features</a>
-      <a href="#vault-security">7. Local Vault Encryption</a>
-      <a href="#children">8. Children&apos;s Privacy</a>
-      <a href="#rights">9. GDPR, CCPA &amp; DPDP Rights</a>
-      <a href="#deletion">10. Retention &amp; Deletion</a>
-      <a href="#contact">11. Updates &amp; Contact</a>
-    </aside>
-
-    <article class="doc-article">
-      <header>
-        <div class="doc-eyebrow"><span>✳</span> PSYREN / THE IMPORTANT STUFF</div>
-        <h1>Privacy Policy</h1>
-        <p>
-          <strong>Effective Date:</strong> December 5, 2026 &nbsp;·&nbsp; <strong>App Version:</strong> 14.4.4 &nbsp;·&nbsp;
-          Applies to the <strong>Psyren</strong> Android application (<code>com.psyren.reader</code>, Android 8.0–16) and this official static website.
-        </p>
-      </header>
-
-      <section id="overview">
-        <h2>1. Overview &amp; Local-First Core Architecture</h2>
-        <p>
-          Psyren (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the App&rdquo;) is built on a local-first privacy architecture. Unlike cloud-dependent document viewers, Psyren does not require account registration to open, zoom, annotate, edit, sign, compress, or organize your files, and never silently uploads personal documents to external servers.
-        </p>
-        <p>
-          Every core reading engine—covering PDF, DOCX, DOC, ODT, XLSX, XLS, CSV, TSV, ODS, PPTX, PPT, ODP, EPUB, MOBI, AZW, FB2, RTF, CHM, DJVU, Markdown, TXT, LaTeX, HTML5, and CBZ/CBR comics—executes natively on your Android device.
-        </p>
-      </section>
-
-      <section id="website">
-        <h2>2. Official Website Privacy (Zero Login, Zero Server, Zero Tracking)</h2>
-        <div class="callout">
-          <strong>100% Static Website:</strong> This website has no user accounts, login forms, backend servers, analytics trackers, or advertising cookies. Only your light/dark appearance preference is stored locally in your browser&apos;s <code>localStorage</code>.
+    <header class="site-header">
+      <div class="wrap nav-row">
+        <a class="brand" href="index.html" aria-label="Psyren home"
+          ><img
+            src="assets/psyren-icon.png"
+            width="34"
+            height="34"
+            alt=""
+          /><span>psyren<b>.</b></span></a
+        >
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+          <a href="index.html#features">Why Psyren</a
+          ><a href="index.html#inside">Inside the app</a
+          ><a href="how-to-use.html"
+            >How to use <span aria-hidden="true">↗</span></a
+          ><a href="index.html#faq">FAQs</a>
+        </nav>
+        <div class="nav-right">
+          <a
+            class="button dark small"
+            href="https://play.google.com/store/apps/details?id=com.psyren.reader"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Get Psyren <span class="arrow" aria-hidden="true">↗</span></a
+          ><button
+            class="menu-toggle"
+            id="mobileMenuBtn"
+            type="button"
+            aria-controls="navLinks"
+            aria-expanded="false"
+            aria-label="Open menu"
+          >
+            ☰
+          </button>
         </div>
-      </section>
+      </div>
+    </header>
+    <main id="main-content" class="wrap doc-layout">
+      <aside class="doc-toc" aria-label="Privacy policy sections">
+        <span class="toc-label">ON THIS PAGE</span>
+        <a href="#overview">1. Local-First Architecture</a>
+        <a href="#website">2. Static Website Privacy</a>
+        <a href="#data-safety">3. Google Play Data Safety</a>
+        <a href="#on-device">4. On-Device Data</a>
+        <a href="#permissions">5. Android Permissions</a>
+        <a href="#optional-online">6. Optional Online Features</a>
+        <a href="#vault-security">7. Local Vault Encryption</a>
+        <a href="#children">8. Children&apos;s Privacy</a>
+        <a href="#rights">9. GDPR, CCPA &amp; DPDP Rights</a>
+        <a href="#deletion">10. Retention &amp; Deletion</a>
+        <a href="#contact">11. Updates &amp; Contact</a>
+      </aside>
 
-      <section id="data-safety">
-        <h2>3. Google Play Data Safety Summary Matrix</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Data Type</th>
-                <th>Collected Off-Device?</th>
-                <th>Shared With 3rd Parties?</th>
-                <th>Primary Purpose</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Local Documents &amp; Library</strong> (PDF, Office, EPUB, Manga)</td>
-                <td>No — stays 100% on device</td>
-                <td>Never shared</td>
-                <td>On-device rendering, zooming, annotation &amp; offline editing</td>
-              </tr>
-              <tr>
-                <td><strong>Bookmarks, Highlights, Flashcards &amp; Search History</strong></td>
-                <td>No — stored locally on device</td>
-                <td>Never shared</td>
-                <td>Personal study continuity and 0ms startup cache</td>
-              </tr>
-              <tr>
-                <td><strong>Private Vault, Trash Vault &amp; 3D ID Vault</strong></td>
-                <td>No — encrypted locally on device</td>
-                <td>Never shared</td>
-                <td>User-controlled private document &amp; ID protection</td>
-              </tr>
-              <tr>
-                <td><strong>Selected Text / Crop for Optional Cloud Translation</strong></td>
-                <td>Ephemeral request only when user taps online Translate</td>
-                <td>Sent solely to user-triggered translation service</td>
-                <td>Optional refinement beyond offline 5-script OCR &amp; ML Kit</td>
-              </tr>
-              <tr>
-                <td><strong>Optional In-App Google Sign-In (Academy / Mock Tests)</strong></td>
-                <td>Optional — only if you choose to sign in inside the app</td>
-                <td>Processed via Google / Firebase Authentication</td>
-                <td>Optional in-app Mock Test Series access</td>
-              </tr>
-            </tbody>
-          </table>
+      <article class="doc-article">
+        <header>
+          <div class="doc-eyebrow">
+            <span>✳</span> PSYREN / THE IMPORTANT STUFF
+          </div>
+          <h1>Privacy Policy</h1>
+          <p>
+            <strong>Effective Date:</strong> December 5, 2026 &nbsp;·&nbsp;
+            <strong>App Version:</strong> 14.4.4 &nbsp;·&nbsp; Applies to the
+            <strong>Psyren</strong> Android application
+            (<code>com.psyren.reader</code>, Android 8.0–16) and this official
+            static website.
+          </p>
+        </header>
+
+        <section id="overview">
+          <h2>1. Overview &amp; Local-First Core Architecture</h2>
+          <p>
+            Psyren (&ldquo;we&rdquo;, &ldquo;our&rdquo;, or &ldquo;the
+            App&rdquo;) is built on a local-first privacy architecture. Unlike
+            cloud-dependent document viewers, Psyren does not require account
+            registration to open, zoom, annotate, edit, sign, compress, or
+            organize your files, and never silently uploads personal documents
+            to external servers.
+          </p>
+          <p>
+            Every core reading engine—covering PDF, DOCX, DOC, ODT, XLSX, XLS,
+            CSV, TSV, ODS, PPTX, PPT, ODP, EPUB, MOBI, AZW, FB2, RTF, CHM, DJVU,
+            Markdown, TXT, LaTeX, HTML5, and CBZ/CBR comics—executes natively on
+            your Android device.
+          </p>
+        </section>
+
+        <section id="website">
+          <h2>
+            2. Official Website Privacy (Zero Login, Zero Server, Zero Tracking)
+          </h2>
+          <div class="callout">
+            <strong>100% Static Website:</strong> This website has no user
+            accounts, login forms, backend servers, analytics trackers, or
+            advertising cookies. Only your light/dark appearance preference is
+            stored locally in your browser&apos;s <code>localStorage</code>.
+          </div>
+        </section>
+
+        <section id="data-safety">
+          <h2>3. Google Play Data Safety Summary Matrix</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data Type</th>
+                  <th>Collected Off-Device?</th>
+                  <th>Shared With 3rd Parties?</th>
+                  <th>Primary Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <strong>Local Documents &amp; Library</strong> (PDF, Office,
+                    EPUB, Manga)
+                  </td>
+                  <td>No — stays 100% on device</td>
+                  <td>Never shared</td>
+                  <td>
+                    On-device rendering, zooming, annotation &amp; offline
+                    editing
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong
+                      >Bookmarks, Highlights, Flashcards &amp; Search
+                      History</strong
+                    >
+                  </td>
+                  <td>No — stored locally on device</td>
+                  <td>Never shared</td>
+                  <td>Personal study continuity and 0ms startup cache</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong
+                      >Private Vault, Trash Vault &amp; 3D ID Vault</strong
+                    >
+                  </td>
+                  <td>No — encrypted locally on device</td>
+                  <td>Never shared</td>
+                  <td>User-controlled private document &amp; ID protection</td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong
+                      >Selected Text / Crop for Optional Cloud
+                      Translation</strong
+                    >
+                  </td>
+                  <td>
+                    Ephemeral request only when user taps online Translate
+                  </td>
+                  <td>Sent solely to user-triggered translation service</td>
+                  <td>
+                    Optional refinement beyond offline 5-script OCR &amp; ML Kit
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <strong
+                      >Optional In-App Google Sign-In (Academy / Mock
+                      Tests)</strong
+                    >
+                  </td>
+                  <td>
+                    Optional — only if you choose to sign in inside the app
+                  </td>
+                  <td>Processed via Google / Firebase Authentication</td>
+                  <td>Optional in-app Mock Test Series access</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="on-device">
+          <h2>4. Data Stored Strictly On Your Device</h2>
+          <p>
+            To deliver instant startup and Android Process-Death state recovery
+            without re-scanning your storage, Psyren maintains a local database
+            inside Android&apos;s private app sandbox containing:
+          </p>
+          <ul>
+            <li>
+              Cached library metadata (file paths, cover thumbnails, last-opened
+              page, and 2-page spread state).
+            </li>
+            <li>
+              Per-document local search history (capped at the last 15 queries
+              per document).
+            </li>
+            <li>
+              Study Hub data: bookmarks, multi-color highlights, inline note
+              badges, personal dictionary entries, split-notes, and flashcard
+              decks.
+            </li>
+            <li>
+              Saved handwritten/cursive PDF vector signatures and offline
+              utility history (QR/Barcode exports and calculator presets).
+            </li>
+          </ul>
+        </section>
+
+        <section id="permissions">
+          <h2>5. Android Permissions Breakdown &amp; Justification</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Permission</th>
+                  <th>Scope</th>
+                  <th>Why It Is Used</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    <code>READ_EXTERNAL_STORAGE</code> /
+                    <code>MANAGE_EXTERNAL_STORAGE</code> / SAF
+                  </td>
+                  <td>Required for full library discovery</td>
+                  <td>
+                    Discover, open, annotate, edit, sign, compress, merge, and
+                    save user-selected files across all 20+ supported formats on
+                    Android 8.0–16.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>CAMERA</code></td>
+                  <td>Optional (requested at use)</td>
+                  <td>
+                    Powers the built-in offline QR/Barcode Scanner, document
+                    scan-to-PDF capture, and on-device OCR camera translation.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code>
+                  </td>
+                  <td>Idle until user-triggered</td>
+                  <td>
+                    Used only when you explicitly download offline ML Kit
+                    translation models, open In-App Web Search / Live URL
+                    Reader, or use optional in-app Academy features.
+                  </td>
+                </tr>
+                <tr>
+                  <td>
+                    <code>USE_BIOMETRIC</code> / <code>USE_FINGERPRINT</code>
+                  </td>
+                  <td>Optional security toggle</td>
+                  <td>
+                    Protects Private Vault, Family Mode, Encrypted Trash Vault,
+                    and Confidential 3D Document Vault locally on the device.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>WAKE_LOCK</code></td>
+                  <td>Optional reading setting</td>
+                  <td>
+                    Supports Screen Keep-On reading, hands-free Auto-Scroll, and
+                    Text-to-Speech (TTS) Read Aloud sessions.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="optional-online">
+          <h2>
+            6. Optional In-App Online Features &amp; Third-Party Processors
+          </h2>
+          <p>
+            You may use Psyren 100% offline indefinitely. Network access occurs
+            only when you intentionally trigger an optional feature:
+          </p>
+          <ul>
+            <li>
+              <strong
+                >Offline ML Kit Model Downloads &amp; Visual Translator:</strong
+              >
+              On-device 5-script OCR runs locally. Downloading offline language
+              packs or triggering optional online translation transmits only the
+              selected text/crop over HTTPS/TLS for immediate translation and is
+              never used for advertising.
+            </li>
+            <li>
+              <strong>In-App Web Search &amp; Live URL Reader:</strong> Opens a
+              local WebView only when you explicitly request a search or web
+              article.
+            </li>
+            <li>
+              <strong
+                >Optional In-App Google Sign-In (Firebase
+                Authentication):</strong
+              >
+              Used strictly if you opt in inside the Android app to access
+              Competitive Exam Mock Test Series features.
+            </li>
+          </ul>
+        </section>
+
+        <section id="vault-security">
+          <h2>
+            7. Local Vault Security, Encryption &amp; Biometric Protection
+          </h2>
+          <div class="callout">
+            <strong>Zero-Knowledge On-Device Vault:</strong> Files stored in the
+            Private Vault, Family Mode, Encrypted Trash Vault, and Confidential
+            3D Document Vault remain exclusively on your Android device.
+            Encrypted backups exported by you are secured locally with your
+            chosen passphrase—we never possess, transmit, or recover your vault
+            keys.
+          </div>
+        </section>
+
+        <section id="children">
+          <h2>8. Children&apos;s Privacy (COPPA &amp; Google Play Families)</h2>
+          <p>
+            Psyren does not knowingly collect personal information from children
+            under 13 (or the applicable age of digital consent in your
+            jurisdiction). Offline reading and document tools require zero
+            personal data submission. Optional Google Sign-In features inside
+            the app are intended solely for users eligible to hold a Google
+            Account under applicable law.
+          </p>
+        </section>
+
+        <section id="rights">
+          <h2>
+            9. International Privacy Rights (GDPR, CCPA/CPRA &amp; India DPDP
+            Act)
+          </h2>
+          <p>
+            Depending on your jurisdiction, you have the right to access,
+            correct, export, or erase personal information associated with
+            optional online features, and to withdraw consent at any time.
+            Psyren does not sell or rent user data to data brokers or
+            advertising networks.
+          </p>
+        </section>
+
+        <section id="deletion">
+          <h2>10. Data Retention &amp; Account / Data Deletion</h2>
+          <p>
+            Local app data stays on your device until you clear it or uninstall
+            Psyren. For complete step-by-step instructions to delete local data
+            or request deletion of optional in-app Google Sign-In data, visit
+            our
+            <a href="data-deletion.html">Account &amp; Data Deletion page</a>.
+          </p>
+        </section>
+
+        <section id="contact">
+          <h2>11. Policy Updates &amp; Privacy Contact</h2>
+          <p>
+            Material updates to this Privacy Policy will be posted on this page
+            with an updated effective date. For privacy questions, security
+            disclosures, or data deletion requests, contact:
+          </p>
+          <p>
+            <strong>Email:</strong>
+            <a href="mailto:support@psyrenreader.app"
+              >support@psyrenreader.app</a
+            >
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer class="site-footer wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand" aria-label="Psyren home"
+            ><img
+              src="assets/psyren-icon.png"
+              width="34"
+              height="34"
+              alt=""
+            /><span>psyren<b>.</b></span></a
+          >
+          <p>
+            A thoughtful home for your documents,<br />your learning, and your
+            next idea.
+          </p>
         </div>
-      </section>
-
-      <section id="on-device">
-        <h2>4. Data Stored Strictly On Your Device</h2>
-        <p>To deliver instant startup and Android Process-Death state recovery without re-scanning your storage, Psyren maintains a local database inside Android&apos;s private app sandbox containing:</p>
-        <ul>
-          <li>Cached library metadata (file paths, cover thumbnails, last-opened page, and 2-page spread state).</li>
-          <li>Per-document local search history (capped at the last 15 queries per document).</li>
-          <li>Study Hub data: bookmarks, multi-color highlights, inline note badges, personal dictionary entries, split-notes, and flashcard decks.</li>
-          <li>Saved handwritten/cursive PDF vector signatures and offline utility history (QR/Barcode exports and calculator presets).</li>
-        </ul>
-      </section>
-
-      <section id="permissions">
-        <h2>5. Android Permissions Breakdown &amp; Justification</h2>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Permission</th>
-                <th>Scope</th>
-                <th>Why It Is Used</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>READ_EXTERNAL_STORAGE</code> / <code>MANAGE_EXTERNAL_STORAGE</code> / SAF</td>
-                <td>Required for full library discovery</td>
-                <td>Discover, open, annotate, edit, sign, compress, merge, and save user-selected files across all 20+ supported formats on Android 8.0–16.</td>
-              </tr>
-              <tr>
-                <td><code>CAMERA</code></td>
-                <td>Optional (requested at use)</td>
-                <td>Powers the built-in offline QR/Barcode Scanner, document scan-to-PDF capture, and on-device OCR camera translation.</td>
-              </tr>
-              <tr>
-                <td><code>INTERNET</code> / <code>ACCESS_NETWORK_STATE</code></td>
-                <td>Idle until user-triggered</td>
-                <td>Used only when you explicitly download offline ML Kit translation models, open In-App Web Search / Live URL Reader, or use optional in-app Academy features.</td>
-              </tr>
-              <tr>
-                <td><code>USE_BIOMETRIC</code> / <code>USE_FINGERPRINT</code></td>
-                <td>Optional security toggle</td>
-                <td>Protects Private Vault, Family Mode, Encrypted Trash Vault, and Confidential 3D Document Vault locally on the device.</td>
-              </tr>
-              <tr>
-                <td><code>WAKE_LOCK</code></td>
-                <td>Optional reading setting</td>
-                <td>Supports Screen Keep-On reading, hands-free Auto-Scroll, and Text-to-Speech (TTS) Read Aloud sessions.</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="footer-links">
+          <div>
+            <strong>Explore</strong><a href="index.html#features">Features</a
+            ><a href="index.html#inside">Inside the app</a
+            ><a href="how-to-use.html">How to use</a>
+          </div>
+          <div>
+            <strong>Learn</strong
+            ><a href="how-to-use.html#ai-html">AI to HTML</a
+            ><a href="how-to-use.html#study">Study workflows</a
+            ><a href="how-to-use.html#markdown">Markdown &amp; text</a>
+          </div>
+          <div>
+            <strong>The essentials</strong
+            ><a href="privacy.html">Privacy policy</a
+            ><a href="terms.html">Terms of use</a
+            ><a href="data-deletion.html">Data deletion</a>
+          </div>
         </div>
-      </section>
-
-      <section id="optional-online">
-        <h2>6. Optional In-App Online Features &amp; Third-Party Processors</h2>
-        <p>You may use Psyren 100% offline indefinitely. Network access occurs only when you intentionally trigger an optional feature:</p>
-        <ul>
-          <li><strong>Offline ML Kit Model Downloads &amp; Visual Translator:</strong> On-device 5-script OCR runs locally. Downloading offline language packs or triggering optional online translation transmits only the selected text/crop over HTTPS/TLS for immediate translation and is never used for advertising.</li>
-          <li><strong>In-App Web Search &amp; Live URL Reader:</strong> Opens a local WebView only when you explicitly request a search or web article.</li>
-          <li><strong>Optional In-App Google Sign-In (Firebase Authentication):</strong> Used strictly if you opt in inside the Android app to access Competitive Exam Mock Test Series features.</li>
-        </ul>
-      </section>
-
-      <section id="vault-security">
-        <h2>7. Local Vault Security, Encryption &amp; Biometric Protection</h2>
-        <div class="callout">
-          <strong>Zero-Knowledge On-Device Vault:</strong> Files stored in the Private Vault, Family Mode, Encrypted Trash Vault, and Confidential 3D Document Vault remain exclusively on your Android device. Encrypted backups exported by you are secured locally with your chosen passphrase—we never possess, transmit, or recover your vault keys.
-        </div>
-      </section>
-
-      <section id="children">
-        <h2>8. Children&apos;s Privacy (COPPA &amp; Google Play Families)</h2>
-        <p>
-          Psyren does not knowingly collect personal information from children under 13 (or the applicable age of digital consent in your jurisdiction). Offline reading and document tools require zero personal data submission. Optional Google Sign-In features inside the app are intended solely for users eligible to hold a Google Account under applicable law.
-        </p>
-      </section>
-
-      <section id="rights">
-        <h2>9. International Privacy Rights (GDPR, CCPA/CPRA &amp; India DPDP Act)</h2>
-        <p>
-          Depending on your jurisdiction, you have the right to access, correct, export, or erase personal information associated with optional online features, and to withdraw consent at any time. Psyren does not sell or rent user data to data brokers or advertising networks.
-        </p>
-      </section>
-
-      <section id="deletion">
-        <h2>10. Data Retention &amp; Account / Data Deletion</h2>
-        <p>
-          Local app data stays on your device until you clear it or uninstall Psyren. For complete step-by-step instructions to delete local data or request deletion of optional in-app Google Sign-In data, visit our <a href="data-deletion.html">Account &amp; Data Deletion page</a>.
-        </p>
-      </section>
-
-      <section id="contact">
-        <h2>11. Policy Updates &amp; Privacy Contact</h2>
-        <p>
-          Material updates to this Privacy Policy will be posted on this page with an updated effective date. For privacy questions, security disclosures, or data deletion requests, contact:
-        </p>
-        <p><strong>Email:</strong> <a href="mailto:support@psyrenreader.app">support@psyrenreader.app</a></p>
-      </section>
-    </article>
-  </main>
-
-  <footer class="site-footer legal-footer">
-    <div class="wrap legal-footer-inner">
-      <div><a class="brand" href="index.html"><img src="assets/psyren-icon.png" alt="" width="33" height="33" /><span>psyren<span class="legal-brand-dot">.</span></span></a><p>A calmer, more thoughtful home for all your documents.</p></div>
-      <div class="legal-footer-links"><a href="index.html">Home</a><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; conditions</a><a href="data-deletion.html">Data deletion</a><a href="mailto:support@psyrenreader.app">Contact support ↗</a></div>
-    </div><div class="wrap legal-footer-bottom">© 2026 Psyren. Made for a little more clarity. <span>Made thoughtfully, for your everyday. ✳</span></div>
-  </footer>
-
-  <script src="script.js"></script>
-</body>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span data-year>2026</span> Psyren. Made with intention.</span
+        ><span><span class="dot"></span> Your files. Your space. Always.</span>
+      </div>
+    </footer>
+  </body>
 </html>
