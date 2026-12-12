@@ -203,9 +203,22 @@ function PasteDemo() {
   useEffect(() => {
     if (!inView || paused) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => setRendered((value) => !value), 4200);
+    const timer = window.setInterval(() => setRendered((value) => !value), 3600);
     return () => window.clearInterval(timer);
   }, [inView, paused]);
+
+  // Hovering only suspends the demo; it resumes shortly after the pointer
+  // leaves, so the section is never left permanently showing one state.
+  const resumeTimer = useRef<number | undefined>(undefined);
+  const suspend = () => {
+    window.clearTimeout(resumeTimer.current);
+    setPaused(true);
+  };
+  const resumeSoon = () => {
+    window.clearTimeout(resumeTimer.current);
+    resumeTimer.current = window.setTimeout(() => setPaused(false), 2600);
+  };
+  useEffect(() => () => window.clearTimeout(resumeTimer.current), []);
 
   const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>, current: boolean) => {
     let next: boolean;
@@ -215,7 +228,8 @@ function PasteDemo() {
     else return;
 
     event.preventDefault();
-    setPaused(true);
+    suspend();
+    resumeSoon();
     setRendered(next);
     document.getElementById(next ? "rendered-tab" : "raw-tab")?.focus();
   };
@@ -232,12 +246,12 @@ function PasteDemo() {
             {["ChatGPT", "Gemini", "Claude", "Perplexity"].map((a) => <span key={a} className="rounded-full border border-white/10 px-3.5 py-1.5 text-sm text-zinc-300">{a}</span>)}
           </div>
           <div className="mt-8 inline-flex rounded-xl border border-white/10 bg-black/30 p-1 text-sm" role="tablist" aria-label="Choose a note preview">
-            <button id="raw-tab" role="tab" aria-controls="raw-panel" aria-selected={!rendered} tabIndex={!rendered ? 0 : -1} onClick={() => { setPaused(true); setRendered(false); }} onKeyDown={(event) => handleTabKey(event, false)} className={`rounded-lg px-4 py-2 transition ${!rendered ? "bg-paper text-ink" : "text-zinc-400"}`}>Raw paste</button>
-            <button id="rendered-tab" role="tab" aria-controls="rendered-panel" aria-selected={rendered} tabIndex={rendered ? 0 : -1} onClick={() => { setPaused(true); setRendered(true); }} onKeyDown={(event) => handleTabKey(event, true)} className={`rounded-lg px-4 py-2 transition ${rendered ? "bg-paper text-ink" : "text-zinc-400"}`}>Psyren render</button>
+            <button id="raw-tab" role="tab" aria-controls="raw-panel" aria-selected={!rendered} tabIndex={!rendered ? 0 : -1} onClick={() => { suspend(); resumeSoon(); setRendered(false); }} onKeyDown={(event) => handleTabKey(event, false)} className={`rounded-lg px-4 py-2 transition ${!rendered ? "bg-paper text-ink" : "text-zinc-400"}`}>Raw paste</button>
+            <button id="rendered-tab" role="tab" aria-controls="rendered-panel" aria-selected={rendered} tabIndex={rendered ? 0 : -1} onClick={() => { suspend(); resumeSoon(); setRendered(true); }} onKeyDown={(event) => handleTabKey(event, true)} className={`rounded-lg px-4 py-2 transition ${rendered ? "bg-paper text-ink" : "text-zinc-400"}`}>Psyren render</button>
           </div>
           <p className="paste-autoplay" aria-live="polite">
             <span className={paused ? "is-paused" : ""} aria-hidden="true" />
-            {paused ? "Paused — select a view to compare" : "Switching automatically · hover or tap to pause"}
+            {paused ? "Paused — pick a view or wait a moment" : "Switching automatically · hover to pause"}
           </p>
         </Reveal>
 
@@ -246,8 +260,8 @@ function PasteDemo() {
             ref={panelRef}
             style={{ perspective: 1400 }}
             className="relative h-[460px]"
-            onPointerEnter={() => setPaused(true)}
-            onPointerLeave={() => setPaused(false)}
+            onPointerEnter={suspend}
+            onPointerLeave={resumeSoon}
           >
             <div className="paper-frame" />
             <div className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(.7,0,.2,1)]" style={{ transformStyle: "preserve-3d", transform: `rotateY(${rendered ? 180 : 0}deg) rotateX(4deg)` }}>

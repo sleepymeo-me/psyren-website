@@ -55,12 +55,13 @@ result.checks.hintHiddenAfterDrag = await page.evaluate(() =>
   document.querySelector(".scene-drag-hint")?.classList.contains("is-hidden") ?? null);
 await page.screenshot({ path: `${OUT}/desktop-hero.png` });
 
-// Paste & Read should switch on its own.
-await page.locator("#paste-title").scrollIntoViewIfNeeded();
-await page.waitForTimeout(600);
+// Paste & Read should switch on its own — park the cursor off the panel first.
+await page.mouse.move(10, 10);
+await page.evaluate(() => document.querySelector("#paste-title").scrollIntoView({ block: "center" }));
+await page.waitForTimeout(900);
 const tabA = await page.getAttribute("#raw-tab", "aria-selected");
 await page.screenshot({ path: `${OUT}/paste-a.png` });
-await page.waitForTimeout(5200);
+await page.waitForTimeout(5000);
 const tabB = await page.getAttribute("#raw-tab", "aria-selected");
 result.checks.autoplay = { first: tabA, after5s: tabB, changed: tabA !== tabB };
 await page.screenshot({ path: `${OUT}/paste-b.png` });

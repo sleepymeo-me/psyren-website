@@ -334,9 +334,9 @@ function DocumentRings({ animate, lowPower, drag }: { animate: boolean; lowPower
       const outer = index < outerCount;
       const ringIndex = outer ? index : index - outerCount;
       const count = outer ? outerCount : innerCount;
-      const radiusX = outer ? 3.18 : 2.34;
-      const radiusZ = outer ? 1.62 : 1.18;
-      const depth = outer ? -3.15 : -5.05;
+      const radiusX = outer ? 2.78 : 1.98;
+      const radiusZ = outer ? 2.62 : 1.9;
+      const depth = outer ? -3.45 : -5.7;
       const direction = outer ? 1 : -0.62;
       const baseAngle = (ringIndex / count) * Math.PI * 2 + (outer ? 0 : 0.32);
       const angle = baseAngle + drag.spin * direction;
@@ -344,7 +344,7 @@ function DocumentRings({ animate, lowPower, drag }: { animate: boolean; lowPower
       const x = Math.cos(angle) * radiusX;
       const z = Math.sin(angle) * radiusZ + depth;
       const bob = animate ? Math.sin(time * 0.62 + index * 1.7) * (lowPower ? 0.07 : 0.1) : 0;
-      const baseY = (outer ? 0 : -0.15) + Math.sin(index * 2.1) * (outer ? 0.52 : 0.34);
+      const baseY = (outer ? 0 : -0.1) + Math.sin(index * 2.55) * (outer ? 0.92 : 0.5);
 
       mesh.position.set(x, baseY + bob, z);
 
@@ -392,18 +392,18 @@ function OrbitRings({ animate }: { animate: boolean }) {
     group.current.rotation.y += delta * 0.07;
     if (traveller.current) {
       const t = state.clock.elapsedTime * 0.42;
-      traveller.current.position.set(Math.cos(t) * 3.28, 0, Math.sin(t) * 1.72);
+      traveller.current.position.set(Math.cos(t) * 2.86, 0, Math.sin(t) * 2.7);
     }
   });
 
   return (
     <group ref={group} position={[0, 0, -3.2]} rotation={[Math.PI / 2.35, 0, 0]}>
       <mesh>
-        <torusGeometry args={[3.28, 0.007, 6, lowseg()]} />
+        <torusGeometry args={[2.86, 0.007, 6, lowseg()]} />
         <meshBasicMaterial color="#d5b391" transparent opacity={0.34} />
       </mesh>
       <mesh rotation={[0, 0, 0.9]}>
-        <torusGeometry args={[3.72, 0.005, 6, lowseg()]} />
+        <torusGeometry args={[3.42, 0.005, 6, lowseg()]} />
         <meshBasicMaterial color="#a9c3b5" transparent opacity={0.2} />
       </mesh>
       <mesh ref={traveller}>
@@ -579,7 +579,7 @@ export default function Scene3D() {
     <div className="scene-stage" ref={wrapRef}>
       <Canvas
         camera={{ position: [0, 0.35, 9.55], fov: 44 }}
-        dpr={lowPower ? 1.25 : [1, 1.75]}
+        dpr={lowPower ? 1 : [1, 1.75]}
         frameloop={frameloop}
         gl={{
           antialias: !lowPower,
@@ -587,7 +587,7 @@ export default function Scene3D() {
           powerPreference: lowPower ? "default" : "high-performance",
           stencil: false,
         }}
-        performance={{ min: 0.6 }}
+        performance={{ min: lowPower ? 0.5 : 0.65 }}
         style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }}
       >
         <ResponsiveCamera />
