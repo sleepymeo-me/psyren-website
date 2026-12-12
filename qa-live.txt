@@ -1,8 +1,0 @@
-200 3048 https://sleepymeo-me.github.io/psyren-website/ | <title>Psyren — Offline-First Reading & Study Workspace for Android
-404 9379 https://sleepymeo-me.github.io/psyren-website/formats | <title>Page not found &middot; GitHub Pages
-404 9379 https://sleepymeo-me.github.io/psyren-website/formats/ | <title>Page not found &middot; GitHub Pages
-404 9379 https://sleepymeo-me.github.io/psyren-website/privacy-policy | <title>Page not found &middot; GitHub Pages
-404 9379 https://sleepymeo-me.github.io/psyren-website/licenses/OFL-DM-Sans.txt | <title>Page not found &middot; GitHub Pages
-404 9379 https://sleepymeo-me.github.io/psyren-website/sitemap.xml | <title>Page not found &middot; GitHub Pages
-404 9379 https://sleepymeo-me.github.io/psyren-website/404.html | <title>Page not found &middot; GitHub Pages
-404 9379 https://sleepymeo-me.github.io/psyren-website/assets/missing.js | <title>Page not found &middot; GitHub Pages

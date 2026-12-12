@@ -53,6 +53,26 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # This repository was created with Pages set to "Deploy from a branch
+      # (main /)". In that mode GitHub publishes the raw source on every push
+      # and ignores the artifact this workflow uploads, so the site serves an
+      # uncompiled /src/main.tsx entry. Switching the source to GitHub Actions
+      # is what makes the build below the thing that actually goes live.
+      # The workflow token holds pages: write, so it can make this change;
+      # a normal repo token cannot.
+      - name: Point Pages at this workflow
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          current=$(gh api repos/${{ github.repository }}/pages --jq '.build_type' 2>/dev/null || echo unknown)
+          echo "Current Pages source: $current"
+          if [ "$current" != "workflow" ]; then
+            gh api --method POST repos/${{ github.repository }}/pages \
+              -f build_type=workflow \
+              || gh api --method PUT repos/${{ github.repository }}/pages -f build_type=workflow
+            echo "Pages source switched to GitHub Actions."
+          fi
+
       - name: Deploy the built site
         id: deployment
         uses: actions/deploy-pages@v4
