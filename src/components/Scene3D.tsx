@@ -225,7 +225,9 @@ function OrbitCards({ animate }: { animate: boolean }) {
   });
 
   return (
-    <group ref={group} position={[0, 0, -2.35]} rotation={[0.12, 0, 0.05]}>
+    // The group spins as a unit, so keep every card's *lowest* z on the far
+    // side of the phone. Otherwise the front of the ring sweeps over the screen.
+    <group ref={group} position={[0, 0, -3.15]} rotation={[0.12, 0, 0.05]}>
       {textures.map((texture, index) => {
         const angle = (index / textures.length) * Math.PI * 2;
         const radius = 2.85;
@@ -257,7 +259,7 @@ function OrbitRings({ animate }: { animate: boolean }) {
   });
 
   return (
-    <group position={[0, 0, -2.75]} rotation={[Math.PI / 2.2, 0, 0]}>
+    <group position={[0, 0, -3.2]} rotation={[Math.PI / 2.2, 0, 0]}>
       <mesh ref={inner}>
         <torusGeometry args={[3.05, 0.008, 8, 180]} />
         <meshBasicMaterial color="#d5b391" transparent opacity={0.38} />
