@@ -16,3 +16,5 @@ node_modules/
 
 # live QA output
 /live-qa/
+
+# live QA screenshots are committed under .live-qa for review
