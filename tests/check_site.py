@@ -32,6 +32,9 @@ class Document(HTMLParser):
 documents = {path: Document(path.read_text()) for path in PAGES}
 checked = 0
 for path, document in documents.items():
+    source = path.read_text()
+    assert 'data-theme-toggle' in source, f'{path.name}: missing theme switch'
+    assert 'aria-label="Dark mode"' in source, f'{path.name}: missing accessible theme label'
     assert document.h1_count == 1, f'{path.name}: expected one h1'
     for link in document.links:
         parts = urlsplit(link)
@@ -44,9 +47,13 @@ for path, document in documents.items():
             assert parts.fragment in documents[target].ids, f'{path.name}: missing anchor {link}'
         checked += 1
 
-for stylesheet in ['site.css', 'legal.css']:
+for stylesheet in ['site.css', 'legal.css', 'theme.css']:
     for resource in re.findall(r"url\(['\"]?([^)'\"]+)", (ROOT / stylesheet).read_text()):
         assert (ROOT / resource).exists(), f'Missing CSS resource: {resource}'
+
+starter = (ROOT / 'assets/examples/index.html').read_text()
+for filename in ['theme.js', 'theme.css']:
+    assert (ROOT / filename).read_text() in starter, f'Offline starter has stale {filename}'
 
 with zipfile.ZipFile(ROOT / 'assets/examples/psyren-study-starter.zip') as archive:
     assert archive.testzip() is None, 'Invalid starter ZIP'

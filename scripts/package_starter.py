@@ -1,9 +1,21 @@
 """Rebuild the downloadable ZIP after editing the self-contained HTML starter."""
 from pathlib import Path
 import zipfile
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / 'assets/examples'
+# Keep the standalone/offline copy in sync with the site's theme implementation.
+source = EXAMPLES / 'index.html'
+content = source.read_text()
+for tag, filename in [('script', 'theme.js'), ('style', 'theme.css')]:
+    pattern = rf'<{tag} data-psyren-theme>.*?</{tag}>'
+    replacement = f'<{tag} data-psyren-theme>\n{(ROOT / filename).read_text()}\n</{tag}>'
+    content, count = re.subn(pattern, lambda _: replacement, content, flags=re.S)
+    if count != 1:
+        raise ValueError(f'Missing or duplicated embedded {filename} in the starter')
+source.write_text(content)
+
 README = '''PSYREN STUDY STARTER
 
 Open index.html in a browser, or import this ZIP through:

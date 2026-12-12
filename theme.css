@@ -1,0 +1,119 @@
+/* One accent, two complete palettes. Keep these tokens shared by every page. */
+:root {
+  color-scheme: light;
+  --paper: #fafafa;
+  --surface: #ffffff;
+  --surface-soft: #f1f1f4;
+  --surface-raised: #ffffff;
+  --ink: #202024;
+  --muted: #64646f;
+  --line: #e0e0e7;
+  --accent: #6548c5;
+  --accent-hover: #5335b2;
+  --accent-soft: #efebfa;
+  --accent-line: #d7ccee;
+  --on-accent: #ffffff;
+  --on-ink: #ffffff;
+  --header: #fafafaf2;
+  --glass: #fffffff0;
+  --hero-label: #55466e;
+  --hero-filter: none;
+  --shadow: #16121f12;
+  --panel: #222226;
+  --panel-raised: #34343c;
+  --panel-line: #50505a;
+  --on-panel: #f5f5fa;
+  --panel-muted: #bdbdc9;
+  --panel-accent: #c7b7ff;
+  --panel-active: #c7b7ff;
+  --on-panel-active: #251b42;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #121214;
+  --surface: #1b1b1f;
+  --surface-soft: #232329;
+  --surface-raised: #2b2b33;
+  --ink: #f1f1f5;
+  --muted: #b1b1be;
+  --line: #393940;
+  --accent: #b9a5ff;
+  --accent-hover: #cfbfff;
+  --accent-soft: #292236;
+  --accent-line: #544370;
+  --on-accent: #211631;
+  --on-ink: #171719;
+  --header: #121214f2;
+  --glass: #202025f0;
+  --hero-label: #ffffff;
+  --hero-filter: brightness(0.65) saturate(0.75);
+  --shadow: #00000040;
+  --panel: #1c1c21;
+  --panel-raised: #303038;
+  --panel-line: #4d4d59;
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 78px;
+  min-height: 42px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+  font:
+    500 11px/1.4 "DM Sans",
+    system-ui,
+    sans-serif;
+  flex-shrink: 0;
+}
+.theme-toggle:hover {
+  background: var(--surface-soft);
+  border-color: var(--accent);
+}
+.theme-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.theme-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-icon-moon {
+  display: none;
+}
+[data-theme="dark"] .theme-icon-sun {
+  display: none;
+}
+[data-theme="dark"] .theme-icon-moon {
+  display: block;
+}
+@media (max-width: 850px) {
+  .theme-toggle {
+    min-width: 42px;
+    width: 42px;
+    padding: 10px;
+  }
+  .theme-toggle-label {
+    display: none;
+  }
+}
+@media (max-width: 650px) {
+  .theme-toggle {
+    min-height: 38px;
+    min-width: 38px;
+    width: 38px;
+  }
+}
+.theme-toggle[hidden] {
+  display: none;
+}

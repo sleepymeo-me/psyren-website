@@ -11,28 +11,35 @@ const pages = [
 ];
 
 for (const route of pages) {
-  test(`${route}: accessible, responsive, and free of script errors`, async ({
-    page,
-  }) => {
-    const errors = [];
-    page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto("/" + route);
-    await page.evaluate(() => document.fonts.ready);
-    const audit = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-      .analyze();
-    expect(audit.violations).toEqual([]);
-    for (const width of [320, 390, 768, 1440]) {
-      await page.setViewportSize({ width, height: 900 });
-      expect(
-        await page.evaluate(
-          () => document.documentElement.scrollWidth <= window.innerWidth,
-        ),
-        `Overflow at ${width}px`,
-      ).toBe(true);
-    }
-    expect(errors).toEqual([]);
-  });
+  for (const theme of ["light", "dark"]) {
+    test(`${route}: ${theme} theme is accessible and responsive`, async ({
+      page,
+    }) => {
+      const errors = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto("/" + route);
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+      await expect(
+        page.getByRole("switch", { name: "Dark mode" }),
+      ).toHaveAttribute("aria-checked", String(theme === "dark"));
+      const audit = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+        .analyze();
+      expect(audit.violations).toEqual([]);
+      for (const width of [320, 390, 768, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect(
+          await page.evaluate(
+            () => document.documentElement.scrollWidth <= window.innerWidth,
+          ),
+          `Overflow at ${width}px`,
+        ).toBe(true);
+      }
+      expect(errors).toEqual([]);
+    });
+  }
 }
 
 test("app preview tabs support clicks and keyboard navigation", async ({
@@ -129,4 +136,130 @@ test("starter files are real downloadable resources", async ({ page }) => {
     const download = await pending;
     expect(await download.failure()).toBeNull();
   }
+});
+
+test("theme choice persists on reload and across every page", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute(
+    "content",
+    "#121214",
+  );
+  for (const route of pages) {
+    await page.goto("/" + route);
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  }
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("theme follows the system until a manual selection is made", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("theme toggle remains usable when localStorage is blocked", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw new DOMException("Blocked", "SecurityError");
+      },
+    });
+  });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/how-to-use.html");
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("theme selection syncs across tabs and clearing it restores the system", async ({
+  page,
+  context,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  const other = await context.newPage();
+  await other.emulateMedia({ colorScheme: "light" });
+  await other.goto("/privacy.html");
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await expect(other.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.evaluate(() => localStorage.removeItem("psyren-theme"));
+  await expect(other.locator("html")).toHaveAttribute("data-theme", "light");
+});
+
+test("saved dark mode is applied before styles can render", async ({
+  page,
+}) => {
+  await page.addInitScript(() => localStorage.setItem("psyren-theme", "dark"));
+  let themeAtStylesheet;
+  await page.route("**/theme.css*", async (route) => {
+    themeAtStylesheet = await page.evaluate(
+      () => document.documentElement.dataset.theme,
+    );
+    await route.continue();
+  });
+  await page.goto("/");
+  expect(themeAtStylesheet).toBe("dark");
+});
+
+test("invalid legacy theme values fall back to system preference", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    localStorage.setItem("psyren-theme", "invalid-old-value"),
+  );
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("production artifact works below a project path and has versioned assets", async ({
+  page,
+}) => {
+  const { execFileSync } = await import("node:child_process");
+  execFileSync("python3", ["scripts/build_site.py"]);
+  const failed = [];
+  page.on("response", (response) => {
+    if (response.status() >= 400) failed.push(response.url());
+  });
+  await page.goto("/site-dist/");
+  const revision = execFileSync("git", ["rev-parse", "HEAD"], {
+    encoding: "utf8",
+  }).trim();
+  await expect(page.locator('meta[name="psyren-build"]')).toHaveAttribute(
+    "content",
+    revision,
+  );
+  await expect(page.locator('link[href^="site.css"]')).toHaveAttribute(
+    "href",
+    `site.css?v=${revision.slice(0, 12)}`,
+  );
+  await page.getByRole("switch", { name: "Dark mode" }).click();
+  await page
+    .locator("#navLinks")
+    .getByRole("link", { name: "How to use" })
+    .click();
+  await expect(page).toHaveURL(/\/site-dist\/how-to-use.html$/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  const response = await page.request.get("/site-dist/version.json");
+  expect((await response.json()).commit).toBe(revision);
+  expect(failed).toEqual([]);
 });
