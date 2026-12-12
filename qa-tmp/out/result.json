@@ -20,8 +20,8 @@
     },
     "phoneScene": {
       "canvas": {
-        "w": 449,
-        "h": 512
+        "w": 359,
+        "h": 410
       },
       "hintText": "Drag to explore",
       "touchAction": "pan-y",
@@ -33,10 +33,10 @@
       "dpr": 2
     },
     "scrollFrameTiming": {
-      "frames": 125,
-      "avgMs": 20,
-      "p95Ms": 49.9,
-      "over50ms": 5
+      "frames": 84,
+      "avgMs": 29.8,
+      "p95Ms": 150,
+      "over50ms": 7
     },
     "phoneOverflow": {
       "scrollWidth": 390,
@@ -44,8 +44,8 @@
     },
     "tabletScene": {
       "canvas": {
-        "w": 837,
-        "h": 729
+        "w": 670,
+        "h": 583
       },
       "hintText": "Drag to explore",
       "touchAction": "pan-y",
