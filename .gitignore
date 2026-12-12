@@ -9,3 +9,6 @@ node_modules/
 .vite/
 *.log
 .DS_Store
+
+# visual QA output (kept on disk, not shipped)
+/qa/
