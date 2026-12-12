@@ -10,11 +10,7 @@ node_modules/
 *.log
 .DS_Store
 
-# visual QA output (kept on disk, not shipped)
+# local QA artifacts
 /qa/
-/qa-live.txt
-
-# live QA output
 /live-qa/
-
-# live QA screenshots are committed under .live-qa for review
+/.live-qa/
