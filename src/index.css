@@ -1102,11 +1102,14 @@ h1, h2, h3, h4, .font-display {
 }
 
 @media (max-width: 639px) {
+  /* The coordinate caption occupies the bottom-right corner here, so the hint
+     sits above it rather than on top of it. */
   .scene-drag-hint {
-    bottom: 3.5%;
+    bottom: 11%;
     font-size: 0.5rem;
     padding: 0.34rem 0.66rem;
   }
+  .hero-stage-coordinate { display: none; }
 
   /* Give the model more room on small screens. */
   .hero-visual-wrap { margin-top: -1.6rem; }
