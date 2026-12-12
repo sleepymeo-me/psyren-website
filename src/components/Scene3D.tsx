@@ -334,19 +334,25 @@ function DocumentRings({ animate, lowPower, drag }: { animate: boolean; lowPower
       const outer = index < outerCount;
       const ringIndex = outer ? index : index - outerCount;
       const count = outer ? outerCount : innerCount;
-      const radiusX = outer ? 2.78 : 1.98;
-      const radiusZ = outer ? 2.62 : 1.9;
-      const depth = outer ? -3.45 : -5.7;
+      // The orbit is tilted rather than flat: cards swing in front of the
+      // phone near its bottom edge and behind it near the top, so the whole
+      // ring stays visible without ever covering the app screen.
+      const radiusX = outer ? 3.12 : 2.05;
+      const depthSwing = outer ? 2.5 : 1.35;
+      const depthCenter = outer ? -0.95 : -4.4;
       const direction = outer ? 1 : -0.62;
       const baseAngle = (ringIndex / count) * Math.PI * 2 + (outer ? 0 : 0.32);
       const angle = baseAngle + drag.spin * direction;
 
+      const sinA = Math.sin(angle);
       const x = Math.cos(angle) * radiusX;
-      const z = Math.sin(angle) * radiusZ + depth;
-      const bob = animate ? Math.sin(time * 0.62 + index * 1.7) * (lowPower ? 0.07 : 0.1) : 0;
-      const baseY = (outer ? 0 : -0.1) + Math.sin(index * 2.55) * (outer ? 0.92 : 0.5);
+      const z = sinA * depthSwing + depthCenter;
+      // Front of the swing sits low, back of the swing sits high.
+      const orbitY = -sinA * (outer ? 1.42 : 0.85);
+      const bob = animate ? Math.sin(time * 0.62 + index * 1.7) * (lowPower ? 0.06 : 0.09) : 0;
+      const jitter = Math.sin(index * 2.55) * (outer ? 0.34 : 0.22);
 
-      mesh.position.set(x, baseY + bob, z);
+      mesh.position.set(x, orbitY + jitter + bob, z);
 
       // Billboard toward the camera, with a small lean so it still feels 3D.
       mesh.quaternion.copy(camQuat);
@@ -354,9 +360,9 @@ function DocumentRings({ animate, lowPower, drag }: { animate: boolean; lowPower
       mesh.rotateX(Math.sin(angle) * 0.1);
 
       // Front cards read strongest; the ones behind the phone recede.
-      const front = (Math.sin(angle) + 1) / 2;
+      const front = (sinA + 1) / 2;
       const material = mesh.material as THREE.MeshBasicMaterial;
-      material.opacity = outer ? 0.42 + front * 0.58 : 0.2 + front * 0.34;
+      material.opacity = outer ? 0.5 + front * 0.5 : 0.18 + front * 0.3;
       const scale = (outer ? 1 : 0.8) * (0.9 + front * 0.12);
       mesh.scale.setScalar(scale);
       mesh.visible = !lowPower || outer || front > 0.12;
@@ -373,6 +379,7 @@ function DocumentRings({ animate, lowPower, drag }: { animate: boolean; lowPower
             transparent
             opacity={0}
             depthWrite={false}
+            alphaTest={0.02}
             side={THREE.DoubleSide}
             toneMapped={false}
           />
@@ -415,7 +422,7 @@ function OrbitRings({ animate }: { animate: boolean }) {
 }
 
 function lowseg() {
-  return typeof window !== "undefined" && window.innerWidth < 1024 ? 96 : 160;
+  return typeof window !== "undefined" && window.innerWidth < 1024 ? 72 : 150;
 }
 
 function Dust({ count, animate }: { count: number; animate: boolean }) {
@@ -598,7 +605,7 @@ export default function Scene3D() {
         <SceneRig animate={animate} drag={drag} lowPower={lowPower} />
         <DocumentRings animate={animate} lowPower={lowPower} drag={drag} />
         <OrbitRings animate={animate} />
-        <Dust count={lowPower ? 70 : 300} animate={animate} />
+        {!lowPower && <Dust count={220} animate={animate} />}
       </Canvas>
 
       <span className={`scene-drag-hint${hintVisible ? "" : " is-hidden"}`} aria-hidden={!hintVisible}>
