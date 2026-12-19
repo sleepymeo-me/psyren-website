@@ -30,7 +30,6 @@ function PillarIcon({ n }: { n: string }) {
   return <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{p[n]}</svg>;
 }
 
-/** Numbered editorial section marker, shared by the home page sections. */
 function SectionMark({ index, label }: { index: string; label: string }) {
   return (
     <p className="section-mark">
@@ -41,7 +40,7 @@ function SectionMark({ index, label }: { index: string; label: string }) {
   );
 }
 
-/* ------------- 3D hero ------------- */
+/* ================ 3D Hero ================ */
 function HeroVisual() {
   return (
     <div className="hero-stage" role="img" aria-label="A slowly rotating three-dimensional Psyren phone surrounded by floating document covers">
@@ -61,12 +60,13 @@ function HeroVisual() {
 
 function Hero() {
   return (
-    <section className="hero relative overflow-hidden" aria-labelledby="hero-title">
+    <section className="hero" aria-labelledby="hero-title">
       <div className="absolute inset-0 grid-bg" />
       <div className="hero-ambient" />
+      <div className="hero-accent" />
 
-      <div className="hero-inner relative mx-auto grid max-w-7xl items-center px-6">
-        <div className="hero-copy relative z-10">
+      <div className="hero-inner">
+        <div className="hero-copy">
           <Reveal>
             <p className="hero-kicker"><span className="hero-kicker-mark"><CatMark /></span> A READER FOR EVERY KIND OF THINKING</p>
           </Reveal>
@@ -128,7 +128,7 @@ function Marquee() {
 
 function Features() {
   return (
-    <section id="features" className="features relative mx-auto max-w-7xl scroll-mt-20 px-6 py-28" aria-labelledby="features-title">
+    <section id="features" className="features scroll-mt-20" aria-labelledby="features-title">
       <Reveal className="features-intro">
         <div>
           <SectionMark index="01" label="THE WORKSPACE" />
@@ -139,7 +139,7 @@ function Features() {
         </p>
       </Reveal>
 
-      <div className="features-grid mt-16">
+      <div className="features-grid">
         {PILLARS.map((p, i) => (
           <Reveal key={p.n} delay={i * 60} className={p.span}>
             <article className={`feature-card feature-card--${p.tone}`}>
@@ -166,20 +166,8 @@ function Features() {
   );
 }
 
-/* ------------- Interactive Paste & Read demo ------------- */
-const RAW = `## Newton's Second Law
-The **net force** equals mass × acceleration:
-
-$$F = m \\cdot a$$
-
-| Quantity | Unit |
-|----------|------|
-| Force    | N    |
-| Mass     | kg   |
-
-\`\`\`mermaid
-graph LR; Force-->Acceleration
-\`\`\``;
+/* ================ Paste & Read demo ================ */
+const RAW = `## Newton's Second Law\nThe **net force** equals mass × acceleration:\n\n$$F = m \\\\cdot a$$\n\n| Quantity | Unit |\n|----------|------|\n| Force    | N    |\n| Mass     | kg   |\n\n\`\`\`mermaid\ngraph LR; Force-->Acceleration\n\`\`\`\``;
 
 function PasteDemo() {
   const [rendered, setRendered] = useState(false);
@@ -187,9 +175,6 @@ function PasteDemo() {
   const panelRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
 
-  // Auto-play raw → rendered → raw so the transformation is visible without
-  // clicking. It stops while the section is off-screen, while the pointer is
-  // over the panel, and when the visitor has asked for reduced motion.
   useEffect(() => {
     const element = panelRef.current;
     if (!element) return;
@@ -207,8 +192,6 @@ function PasteDemo() {
     return () => window.clearInterval(timer);
   }, [inView, paused]);
 
-  // Hovering only suspends the demo; it resumes shortly after the pointer
-  // leaves, so the section is never left permanently showing one state.
   const resumeTimer = useRef<number | undefined>(undefined);
   const suspend = () => {
     window.clearTimeout(resumeTimer.current);
@@ -216,36 +199,29 @@ function PasteDemo() {
   };
   const resumeSoon = () => {
     window.clearTimeout(resumeTimer.current);
-    resumeTimer.current = window.setTimeout(() => setPaused(false), 2600);
+    resumeTimer.current = window.setTimeout(() => setPaused(false), 2200);
   };
-  useEffect(() => () => window.clearTimeout(resumeTimer.current), []);
 
-  const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>, current: boolean) => {
-    let next: boolean;
-    if (event.key === "ArrowLeft" || event.key === "ArrowRight") next = !current;
-    else if (event.key === "Home") next = false;
-    else if (event.key === "End") next = true;
-    else return;
-
-    event.preventDefault();
-    suspend();
-    resumeSoon();
-    setRendered(next);
-    document.getElementById(next ? "rendered-tab" : "raw-tab")?.focus();
+  const handleTabKey = (event: KeyboardEvent<HTMLButtonElement>, expected: boolean) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      suspend();
+      resumeSoon();
+      setRendered(expected);
+    }
   };
+
   return (
-    <section className="paste-section relative overflow-hidden py-28" aria-labelledby="paste-title">
-      <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
+    <section className="paste-section" aria-labelledby="paste-title">
+      <div className="paste-grid">
         <Reveal>
           <SectionMark index="02" label="PASTE & READ" />
-          <h2 id="paste-title" className="mt-6 text-4xl font-semibold tracking-tight text-paper md:text-5xl">
-            From messy AI chat to <em className="font-editorial font-normal italic text-clay-soft">beautiful study notes.</em>
-          </h2>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-zinc-400">Copy an answer from ChatGPT, Gemini, Claude or Perplexity. Paste it into Psyren. Math, tables, charts and diagrams render instantly — then edit, annotate, and export to a pixel-exact A4 PDF.</p>
+          <h2 id="paste-title" className="features-title">From raw paste to<br /><em>beautiful notes.</em></h2>
+          <p className="mt-6 max-w-xl text-base leading-relaxed" style={{ color: "rgba(245,239,230,0.45)" }}>Copy an answer from ChatGPT, Gemini, Claude or Perplexity. Paste it into Psyren. Math, tables, charts and diagrams render instantly — then edit, annotate, and export to a pixel-exact A4 PDF.</p>
           <div className="mt-8 flex flex-wrap gap-2">
-            {["ChatGPT", "Gemini", "Claude", "Perplexity"].map((a) => <span key={a} className="rounded-full border border-white/10 px-3.5 py-1.5 text-sm text-zinc-300">{a}</span>)}
+            {["ChatGPT", "Gemini", "Claude", "Perplexity"].map((a) => <span key={a} className="rounded-full border border-white/[0.06] px-3.5 py-1.5 text-xs font-medium" style={{ color: "rgba(245,239,230,0.55)" }}>{a}</span>)}
           </div>
-          <div className="mt-8 inline-flex rounded-xl border border-white/10 bg-black/30 p-1 text-sm" role="tablist" aria-label="Choose a note preview">
+          <div className="mt-8 inline-flex rounded-xl border border-white/[0.06] p-1 text-sm" role="tablist" aria-label="Choose a note preview">
             <button id="raw-tab" role="tab" aria-controls="raw-panel" aria-selected={!rendered} tabIndex={!rendered ? 0 : -1} onClick={() => { suspend(); resumeSoon(); setRendered(false); }} onKeyDown={(event) => handleTabKey(event, false)} className={`rounded-lg px-4 py-2 transition ${!rendered ? "bg-paper text-ink" : "text-zinc-400"}`}>Raw paste</button>
             <button id="rendered-tab" role="tab" aria-controls="rendered-panel" aria-selected={rendered} tabIndex={rendered ? 0 : -1} onClick={() => { suspend(); resumeSoon(); setRendered(true); }} onKeyDown={(event) => handleTabKey(event, true)} className={`rounded-lg px-4 py-2 transition ${rendered ? "bg-paper text-ink" : "text-zinc-400"}`}>Psyren render</button>
           </div>
@@ -266,9 +242,9 @@ function PasteDemo() {
             <div className="paper-frame" />
             <div className="absolute inset-0 transition-transform duration-[900ms] ease-[cubic-bezier(.7,0,.2,1)]" style={{ transformStyle: "preserve-3d", transform: `rotateY(${rendered ? 180 : 0}deg) rotateX(4deg)` }}>
               {/* raw */}
-              <div id="raw-panel" role="tabpanel" aria-labelledby="raw-tab" aria-hidden={rendered} className="absolute inset-0 overflow-hidden rounded-2xl border border-white/10 bg-[#141316] p-6" style={{ backfaceVisibility: "hidden" }}>
-                <div className="mb-4 flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-clay/60" /><i className="h-2.5 w-2.5 rounded-full bg-sand/60" /><i className="h-2.5 w-2.5 rounded-full bg-sage/60" /></div>
-                <pre className="whitespace-pre-wrap font-mono text-[13px] leading-6 text-zinc-400">{RAW}</pre>
+              <div id="raw-panel" role="tabpanel" aria-labelledby="raw-tab" aria-hidden={rendered} className="absolute inset-0 overflow-hidden rounded-2xl border border-white/[0.06] bg-[#131216] p-6" style={{ backfaceVisibility: "hidden" }}>
+                <div className="mb-4 flex gap-1.5"><i className="h-2.5 w-2.5 rounded-full bg-clay/50" /><i className="h-2.5 w-2.5 rounded-full bg-sand/50" /><i className="h-2.5 w-2.5 rounded-full bg-sage/50" /></div>
+                <pre className="whitespace-pre-wrap font-mono text-[13px] leading-6" style={{ color: "rgba(245,239,230,0.4)" }}>{RAW}</pre>
               </div>
               {/* rendered */}
               <div id="rendered-panel" role="tabpanel" aria-labelledby="rendered-tab" aria-hidden={!rendered} className="absolute inset-0 rounded-2xl bg-[#f6f1e8] p-7 text-zinc-800 shadow-[0_40px_120px_-30px_rgba(88,62,45,.45)]" style={{ backfaceVisibility: "hidden", transform: "rotateY(180deg)" }}>
@@ -297,18 +273,18 @@ function PasteDemo() {
   );
 }
 
-/* ------------- A4 stack + privacy ------------- */
+/* ================ A4 + Privacy ================ */
 function A4AndPrivacy() {
   return (
-    <section className="mx-auto grid max-w-7xl gap-6 px-6 py-24 lg:grid-cols-2" aria-label="A4 export and privacy">
+    <section className="mx-auto grid max-w-7xl gap-5 px-6 py-24 lg:grid-cols-2" aria-label="A4 export and privacy">
       <Reveal>
         <div className="editorial-panel relative h-full min-h-[460px] overflow-hidden">
           <SectionMark index="03" label="EXACT A4 OUTPUT" />
-          <h3 className="mt-5 max-w-sm text-3xl font-semibold tracking-tight text-paper">What you see is <em className="font-editorial font-normal italic text-clay-soft">exactly</em> what prints.</h3>
-          <p className="mt-4 max-w-md text-zinc-400">Preview and PDF share one layout engine on a true 210 × 297 mm canvas — no reflow surprises, no clipped tables.</p>
+          <h3 className="mt-5 max-w-sm text-3xl font-semibold tracking-tight text-paper">What you see is <em className="font-editorial font-normal italic" style={{ color: "#e0c4a4" }}>exactly</em> what prints.</h3>
+          <p className="mt-4 max-w-md" style={{ color: "rgba(245,239,230,0.45)" }}>Preview and PDF share one layout engine on a true 210 × 297 mm canvas — no reflow surprises, no clipped tables.</p>
           <div className="absolute bottom-[-40px] right-6 h-72 w-56" style={{ perspective: 900 }}>
             {[0, 1, 2].map((i) => (
-              <div key={i} className="absolute inset-0 rounded-md border border-zinc-200 bg-[#f6f1e8] p-4 shadow-2xl transition-transform duration-700 hover:-translate-y-4"
+              <div key={i} className="absolute inset-0 rounded-md border border-zinc-200/10 bg-[#f6f1e8] p-4 shadow-2xl transition-transform duration-700 hover:-translate-y-4"
                 style={{ transform: `rotateX(28deg) rotateZ(-14deg) translateZ(${i * 26}px) translateY(${-i * 22}px)`, opacity: 0.55 + i * 0.22 }}>
                 <div className="h-2.5 w-24 rounded bg-zinc-800" /><div className="mt-1.5 h-1 w-10 rounded bg-clay" />
                 {[...Array(6)].map((_, k) => <div key={k} className="mt-2.5 h-1.5 rounded bg-zinc-200" style={{ width: `${70 + ((k * 13) % 30)}%` }} />)}
@@ -330,16 +306,16 @@ function A4AndPrivacy() {
               ["Network only when you ask", "Browser, external images and downloads are user-initiated."],
             ].map(([t, d]) => (
               <li key={t} className="flex gap-4">
-                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-sage/25 text-sage">
+                <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full border border-sage/20" style={{ color: "#8fb8a0" }}>
                   <svg viewBox="0 0 20 20" className="h-4 w-4" fill="currentColor"><path d="M16.7 5.3a1 1 0 0 1 0 1.4l-8 8a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.4L8 12.6l7.3-7.3a1 1 0 0 1 1.4 0Z" /></svg>
                 </span>
-                <div><p className="font-medium text-paper">{t}</p><p className="text-sm text-zinc-400">{d}</p></div>
+                <div><p className="font-medium text-paper">{t}</p><p className="text-sm" style={{ color: "rgba(245,239,230,0.4)" }}>{d}</p></div>
               </li>
             ))}
           </ul>
           <div className="mt-8 flex gap-4 text-sm">
-            <Link to="/privacy-policy" className="text-sage hover:underline underline-offset-4">Privacy Policy →</Link>
-            <Link to="/data-safety" className="text-zinc-400 hover:text-paper">Data Safety →</Link>
+            <Link to="/privacy-policy" className="hover:underline underline-offset-4" style={{ color: "#8fb8a0" }}>Privacy Policy →</Link>
+            <Link to="/data-safety" className="hover:underline underline-offset-4" style={{ color: "rgba(245,239,230,0.4)" }}>Data Safety →</Link>
           </div>
         </div>
       </Reveal>
@@ -351,15 +327,15 @@ function DownloadCTA() {
   return (
     <section id="download" className="mx-auto max-w-7xl scroll-mt-24 px-6 pt-20" aria-labelledby="dl-title">
       <Reveal>
-        <div className="download-panel relative overflow-hidden rounded-[2rem] border border-white/10 p-9 text-center md:p-16">
-          <div className="absolute inset-0 grid-bg opacity-50" />
+        <div className="download-panel relative overflow-hidden">
+          <div className="absolute inset-0 grid-bg opacity-40" />
           <div className="relative">
-            <div className="download-mark mx-auto grid h-16 w-16 place-items-center rounded-2xl text-[#171411]">
+            <div className="download-mark mx-auto">
               <CatMark className="h-11 w-11" strokeWidth={10} />
             </div>
             <p className="download-overline mt-7">PSYREN FOR ANDROID</p>
             <h2 id="dl-title" className="mt-3 text-4xl font-semibold tracking-tight text-paper md:text-6xl">Make space for a better read.</h2>
-            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-zinc-300 md:text-lg">
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed md:text-lg" style={{ color: "rgba(245,239,230,0.5)" }}>
               Your books, papers and study notes, together in one place. Psyren is being prepared for Google Play; until then, explore the formats and tools it brings together.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">

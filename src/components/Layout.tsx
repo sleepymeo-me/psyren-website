@@ -9,17 +9,17 @@ function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 20);
+    const on = () => setScrolled(window.scrollY > 24);
     on(); window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
   useEffect(() => setOpen(false), [path]);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-50 px-4 pt-4">
-      <nav aria-label="Primary" className={`mx-auto max-w-6xl flex items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-500 ${scrolled || open ? "glass shadow-2xl shadow-black/40" : "border border-transparent"}`}>
+    <div className={`nav-shell${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+      <nav aria-label="Primary" className="nav-bar">
         <Link to="/" aria-label="Psyren home"><Logo /></Link>
-        <ul className="hidden md:flex items-center gap-1">
+        <ul className="nav-links">
           {NAV.slice(1).map((item) => {
             const [route, fragment] = item.to.split("#");
             const active = path === (route || "/") && (fragment ? anchor === fragment : true);
@@ -28,7 +28,7 @@ function Nav() {
                 <Link
                   to={item.to}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-xl px-3.5 py-2 text-sm transition-colors ${active ? "bg-white/10 text-white" : "text-zinc-400 hover:text-white"}`}
+                  className="nav-link"
                 >
                   {item.label}
                 </Link>
@@ -36,66 +36,67 @@ function Nav() {
             );
           })}
         </ul>
-        <div className="hidden md:block">
-          <Link to="/#download" className="inline-flex items-center gap-2 rounded-xl bg-white text-ink text-sm font-semibold px-4 py-2 hover:bg-paper transition-colors">Get Psyren</Link>
-        </div>
-        <button type="button" className="md:hidden p-2 text-white" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>
-          <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+        <Link to="/#download" className="nav-cta">
+          <svg viewBox="0 0 20 20" className="w-4 h-4" fill="currentColor" aria-hidden="true"><path d="M10 2a1 1 0 0 1 1 1v9.586l2.293-2.293a1 1 0 1 1 1.414 1.414l-4 4a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L9 12.586V3a1 1 0 0 1 1-1Z" /><path d="M4 16a1 1 0 0 1 1 1v1h10v-1a1 1 0 1 1 2 0v1.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 18.5V17a1 1 0 0 1 1-1Z" /></svg>
+          Get Psyren
+        </Link>
+        <button type="button" className="nav-mobile-toggle" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>
+          <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
             {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
           </svg>
         </button>
       </nav>
       {open && (
-        <div id="mobile-navigation" className="md:hidden mx-auto max-w-6xl mt-2 glass rounded-2xl p-3">
+        <div id="mobile-navigation" className="nav-mobile-panel">
           {NAV.map((item) => (
-            <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="block rounded-xl px-4 py-3 text-zinc-200 hover:bg-white/5">
+            <Link key={item.to} to={item.to} onClick={() => setOpen(false)} className="nav-mobile-link">
               {item.label}
             </Link>
           ))}
         </div>
       )}
-    </header>
+    </div>
   );
 }
 
 function Footer() {
   return (
-    <footer className="relative mt-24 border-t border-white/5">
-      <div className="absolute inset-x-0 -top-px h-px bg-gradient-to-r from-transparent via-clay/40 to-transparent" />
-      <div className="max-w-6xl mx-auto px-6 py-16 grid gap-12 md:grid-cols-12">
-        <div className="md:col-span-4">
+    <footer className="site-footer">
+      <div className="footer-grid">
+        <div className="md:col-span-4 footer-brand">
           <Logo />
-          <p className="mt-4 text-sm text-zinc-500 leading-relaxed max-w-xs">The offline-first Android document reader, study workspace and AI note studio. Your files never leave your device.</p>
-          <div className="mt-6"><PlayButton size="md" /></div>
+          <p className="footer-brand-text">The offline-first Android document reader, study workspace and AI note studio. Your files never leave your device.</p>
+          <div className="mt-5"><PlayButton size="md" /></div>
         </div>
         <div className="md:col-span-2">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-4">Product</h3>
-          <ul className="space-y-2.5 text-sm">
-            {NAV.map((n) => <li key={n.to}><Link to={n.to} className="text-zinc-400 hover:text-white">{n.label}</Link></li>)}
+          <h3 className="footer-heading">Product</h3>
+          <ul className="footer-links">
+            {NAV.map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}
           </ul>
         </div>
         <div className="md:col-span-3">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-4">Legal & Policies</h3>
-          <ul className="space-y-2.5 text-sm">
-            {LEGAL.map((n) => <li key={n.to}><Link to={n.to} className="text-zinc-400 hover:text-white">{n.label}</Link></li>)}
+          <h3 className="footer-heading">Legal & Policies</h3>
+          <ul className="footer-links">
+            {LEGAL.map((n) => <li key={n.to}><Link to={n.to}>{n.label}</Link></li>)}
           </ul>
         </div>
         <div className="md:col-span-3">
-          <h3 className="text-xs font-semibold uppercase tracking-widest text-zinc-500 mb-4">Official Support</h3>
-          <ul className="space-y-2.5 text-sm">
-            <li><Mail email={SITE.supportEmail} className="text-zinc-400 hover:text-white" /></li>
-            <li><Mail email={SITE.legalEmail} className="text-zinc-400 hover:text-white" /></li>
-            <li className="text-zinc-600 pt-2">v{SITE.version} · {SITE.minAndroid}</li>
+          <h3 className="footer-heading">Official Support</h3>
+          <ul className="footer-links">
+            <li><Mail email={SITE.supportEmail} /></li>
+            <li><Mail email={SITE.legalEmail} /></li>
+            <li className="pt-2 text-xs" style={{ color: "rgba(245,239,230,0.2)" }}>v{SITE.version} · {SITE.minAndroid}</li>
           </ul>
         </div>
       </div>
-      <div className="relative overflow-hidden">
-        <div className="max-w-6xl mx-auto px-6 pb-8 flex flex-col md:flex-row gap-3 items-center justify-between text-xs text-zinc-600">
+      <div className="footer-bottom">
+        <div className="footer-bottom-inner">
           <p>© {new Date().getFullYear()} Psyren. All rights reserved. Android is a trademark of Google LLC.</p>
           <p>No trackers. No ads SDKs. No analytics on this website.</p>
         </div>
-        <div aria-hidden className="select-none pointer-events-none flex items-end justify-center gap-6 text-[18vw] leading-none font-bold tracking-tighter text-white/[0.025] -mb-[4vw]">
-          <CatMark className="w-[14vw] h-[14vw] text-white/[0.04]" />PSYREN
+        <div aria-hidden className="footer-watermark select-none pointer-events-none">
+          <CatMark className="w-[14vw] h-[14vw]" />
+          PSYREN
         </div>
       </div>
     </footer>

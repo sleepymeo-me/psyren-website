@@ -25,7 +25,7 @@ export function CatMark({ className = "", strokeWidth = 9 }: { className?: strin
 export function Logo({ className = "" }: { className?: string }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <span className="relative grid place-items-center w-9 h-9 rounded-xl bg-paper text-ink shadow-[0_0_30px_-6px_rgba(217,185,150,.55)]">
+      <span className="relative grid place-items-center w-9 h-9 rounded-xl shadow-[0_0_24px_-6px_rgba(200,149,110,.45)]" style={{ background: "linear-gradient(135deg, #f0e6d8, #d4b08a)" }}>
         <CatMark className="w-6 h-6" strokeWidth={11} />
       </span>
       <span className="font-display font-medium tracking-[-0.04em] text-paper text-lg">Psyren</span>
