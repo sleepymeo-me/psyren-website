@@ -43,7 +43,7 @@ export function TiltCard({ children, className = "", max = 10 }: { children: Rea
         className={`relative h-full rounded-3xl glass overflow-hidden transition-transform duration-300 ease-out will-change-transform ${className}`}
         style={{ transform: `rotateX(${s.rx}deg) rotateY(${s.ry}deg) translateZ(0)`, transformStyle: "preserve-3d" }}
       >
-        <div className="pointer-events-none absolute inset-0 transition-opacity duration-300" style={{ opacity: s.on ? 1 : 0, background: `radial-gradient(500px circle at ${s.mx}% ${s.my}%, rgba(200,149,110,.12), transparent 42%)` }} />
+        <div className="pointer-events-none absolute inset-0 transition-opacity duration-300" style={{ opacity: s.on ? 1 : 0, background: `radial-gradient(500px circle at ${s.mx}% ${s.my}%, rgba(212,165,116,.1), transparent 42%)` }} />
         <div style={{ transform: "translateZ(30px)" }} className="relative h-full">{children}</div>
       </div>
     </div>
@@ -68,7 +68,7 @@ export function PlayButton({ size = "lg" }: { size?: "lg" | "md" }) {
       </span>
     </>
   );
-  const cls = `group inline-flex items-center gap-3 ${pad} rounded-2xl bg-white hover:bg-zinc-100 shadow-[0_10px_40px_-10px_rgba(200,149,110,.35)] transition-all hover:-translate-y-0.5`;
+  const cls = `group inline-flex items-center gap-3 ${pad} rounded-2xl bg-white hover:bg-zinc-100 shadow-[0_10px_40px_-10px_rgba(212,165,116,.3)] transition-all hover:-translate-y-0.5`;
   return listingUrl
     ? <a href={listingUrl} target="_blank" rel="noopener noreferrer" className={cls} aria-label="Get Psyren on Google Play">{inner}</a>
     : <span className={cls} role="note" aria-label="Psyren is coming soon to Google Play">{inner}</span>;
@@ -85,8 +85,8 @@ export function GhostButton({ to, children }: { to: string; children: ReactNode 
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 text-xs font-medium" style={{ color: "#e0c4a4" }}>
-      <span className="relative flex w-2 h-2"><span className="absolute inset-0 rounded-full" style={{ background: "#e0c4a4", animation: "pulse-ring 1.8s ease-out infinite" }} /><span className="relative w-2 h-2 rounded-full" style={{ background: "#e0c4a4" }} /></span>
+    <span className="inline-flex items-center gap-2 rounded-full glass px-3.5 py-1.5 text-xs font-medium" style={{ color: "#e8c9a8" }}>
+      <span className="relative flex w-2 h-2"><span className="absolute inset-0 rounded-full" style={{ background: "#e8c9a8", animation: "pulse-ring 1.8s ease-out infinite" }} /><span className="relative w-2 h-2 rounded-full" style={{ background: "#e8c9a8" }} /></span>
       {children}
     </span>
   );
@@ -96,11 +96,11 @@ export function PageHero({ eyebrow, title, subtitle }: { eyebrow: string; title:
   return (
     <header className="relative pt-36 pb-16 md:pt-44 md:pb-20 overflow-hidden">
       <div className="absolute inset-0 grid-bg" />
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full blur-[120px]" style={{ background: "radial-gradient(circle, rgba(200,149,110,0.12), transparent 60%)" }} />
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full blur-[120px]" style={{ background: "radial-gradient(circle, rgba(212,165,116,0.1), transparent 60%)" }} />
       <div className="relative max-w-5xl mx-auto px-6 text-center">
         <Reveal><Eyebrow>{eyebrow}</Eyebrow></Reveal>
         <Reveal delay={80}><h1 className="mt-6 text-4xl md:text-6xl font-semibold tracking-tight text-gradient leading-[1.05]">{title}</h1></Reveal>
-        {subtitle && <Reveal delay={160}><p className="mt-6 text-lg max-w-2xl mx-auto leading-relaxed" style={{ color: "rgba(245,239,230,0.45)" }}>{subtitle}</p></Reveal>}
+        {subtitle && <Reveal delay={160}><p className="mt-6 text-lg max-w-2xl mx-auto leading-relaxed" style={{ color: "rgba(248,242,232,0.4)" }}>{subtitle}</p></Reveal>}
       </div>
     </header>
   );

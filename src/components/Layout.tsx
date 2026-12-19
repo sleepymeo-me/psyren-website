@@ -9,7 +9,7 @@ function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
+    const on = () => setScrolled(window.scrollY > 30);
     on(); window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
@@ -85,7 +85,7 @@ function Footer() {
           <ul className="footer-links">
             <li><Mail email={SITE.supportEmail} /></li>
             <li><Mail email={SITE.legalEmail} /></li>
-            <li className="pt-2 text-xs" style={{ color: "rgba(245,239,230,0.2)" }}>v{SITE.version} · {SITE.minAndroid}</li>
+            <li className="pt-2 text-xs" style={{ color: "rgba(248,242,232,0.18)" }}>v{SITE.version} · {SITE.minAndroid}</li>
           </ul>
         </div>
       </div>

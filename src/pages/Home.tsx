@@ -280,7 +280,7 @@ function A4AndPrivacy() {
       <Reveal>
         <div className="editorial-panel relative h-full min-h-[460px] overflow-hidden">
           <SectionMark index="03" label="EXACT A4 OUTPUT" />
-          <h3 className="mt-5 max-w-sm text-3xl font-semibold tracking-tight text-paper">What you see is <em className="font-editorial font-normal italic" style={{ color: "#e0c4a4" }}>exactly</em> what prints.</h3>
+          <h3 className="mt-5 max-w-sm text-3xl font-semibold tracking-tight text-paper">What you see is <em className="font-editorial font-normal italic" style={{ color: "#e8c9a8" }}>exactly</em> what prints.</h3>
           <p className="mt-4 max-w-md" style={{ color: "rgba(245,239,230,0.45)" }}>Preview and PDF share one layout engine on a true 210 × 297 mm canvas — no reflow surprises, no clipped tables.</p>
           <div className="absolute bottom-[-40px] right-6 h-72 w-56" style={{ perspective: 900 }}>
             {[0, 1, 2].map((i) => (
