@@ -11,6 +11,7 @@ const __dirname = path.dirname(__filename);
 /** Every client route, so GitHub Pages can answer deep links with a real 200. */
 const ROUTES = [
   "formats",
+  "html-magic",
   "releases",
   "faq",
   "support",

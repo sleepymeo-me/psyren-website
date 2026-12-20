@@ -18,6 +18,7 @@ export const NAV = [
   { to: "/", label: "Home" },
   { to: "/#features", label: "Features" },
   { to: "/formats", label: "Formats" },
+  { to: "/html-magic", label: "HTML Magic" },
   { to: "/releases", label: "What's New" },
   { to: "/faq", label: "FAQ" },
   { to: "/support", label: "Support" },
@@ -41,4 +42,5 @@ export const META: Record<string, { title: string; description: string }> = {
   "/terms": { title: "Terms of Service — Psyren", description: "The terms that govern your use of the Psyren Android application." },
   "/data-safety": { title: "Data Safety & Permissions — Psyren", description: "Psyren's Google Play Data Safety summary and plain-English permission explanations." },
   "/attributions": { title: "Content & Open-Source Notices — Psyren", description: "Copyright notice, DMCA contact and acknowledgements for open-source fonts and libraries bundled with Psyren." },
+  "/html-magic": { title: "HTML Magic — Learn Anything with Interactive HTML in Psyren", description: "Ready-made HTML templates from kindergarten to post-grad — animations, quizzes, voice narration, diagrams. Make any topic fun and easy in Psyren." },
 };

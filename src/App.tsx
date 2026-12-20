@@ -13,6 +13,7 @@ import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import DataSafety from "./pages/DataSafety";
 import Attributions from "./pages/Attributions";
+import HtmlMagic from "./pages/HtmlMagic";
 
 const ROUTES: Record<string, () => React.ReactElement> = {
   "/": Home,
@@ -25,6 +26,7 @@ const ROUTES: Record<string, () => React.ReactElement> = {
   "/terms": Terms,
   "/data-safety": DataSafety,
   "/attributions": Attributions,
+  "/html-magic": HtmlMagic,
 };
 
 function NotFound() {

@@ -33,6 +33,7 @@ if (!existsSync(indexPath)) {
 
 for (const route of [
   "formats",
+  "html-magic",
   "releases",
   "faq",
   "support",

@@ -3,7 +3,7 @@ import { SITE } from "../lib/site";
 import { Link } from "../lib/router";
 
 /* Reveal-on-scroll wrapper */
-export function Reveal({ children, className = "", delay = 0, as: Tag = "div" }: { children: ReactNode; className?: string; delay?: number; as?: "div" | "section" | "li" | "article" }) {
+export function Reveal({ children, className = "", delay = 0, as: Tag = "div", style }: { children: ReactNode; className?: string; delay?: number; as?: "div" | "section" | "li" | "article"; style?: React.CSSProperties }) {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
     const el = ref.current;
@@ -22,7 +22,7 @@ export function Reveal({ children, className = "", delay = 0, as: Tag = "div" }:
     io.observe(el);
     return () => io.disconnect();
   }, []);
-  return <Tag ref={ref as never} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms` }}>{children}</Tag>;
+  return <Tag ref={ref as never} className={`reveal ${className}`} style={{ transitionDelay: `${delay}ms`, ...style }}>{children}</Tag>;
 }
 
 /* 3D tilt card following the cursor */
